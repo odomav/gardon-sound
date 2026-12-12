@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Schedule a Consultation | Gardon Sound</title>
+  <meta name="description" content="Choose a time to discuss sound design, live audio, and production with Gardon Sound.">
+  <link rel="icon" href="../assets/gardon-favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="booking.css">
+  <script>window.BOOKING_CONFIG={brand:'gardon',brandName:'Gardon Sound',supabaseUrl:'https://akfuzkekliiornfvlrsh.supabase.co',publishableKey:'sb_publishable_QGI3G3w8IHYyqMAFl8pIyw_t_Ly4dFF'};</script>
+  <script defer src="../script.js"></script>
+  <script defer src="booking.js"></script>
+</head>
+<body>
+  
+  <a class="skip-link" href="#consultation">Skip to consultation</a>
+  <header class="nav wrap"><a class="brand brand-image" href="/" aria-label="Gardon Sound home"><img class="brand-symbol" src="../assets/gardon-monogram.png" alt=""><img class="brand-wordmark" src="../assets/gardon-wordmark-v2.png" alt="Gardon Sound"></a><nav aria-label="Main navigation"><a href="/#work">What we do</a><a href="/#people">The designers</a><a href="/#software">Software</a><a class="nav-contact" href="/consultation/" aria-current="page">Schedule consultation</a></nav></header>
+  <main class="consultation-page" id="consultation"><div class="consultation-shell">
+    <section class="consultation-intro" aria-labelledby="booking-title"><div><p class="eyebrow">GARDON SOUND · CONSULTATION</p><h1 id="booking-title">Let’s make a plan.</h1><p>Pick a time to talk with our team. Tell us about your production, the sound world you are building, and the support you need so we can arrive prepared.</p></div><img src="../assets/gardon-favicon.png" alt="" aria-hidden="true"></section>
+    <section class="consultation-card" aria-label="Schedule your consultation">
+      <div class="booking-head"><div><span class="booking-step">01 / CHOOSE A TIME</span><h2>Find a time that works.</h2></div><span class="booking-zone">Eastern Time (EST/EDT)</span></div>
+      <p class="booking-summary">60 minute video call · No cost to meet</p>
+      <p id="booking-status" class="booking-status" role="status" aria-live="polite">Loading available times…</p>
+      <div class="booking-availability"><div class="booking-calendar"><div class="booking-calendar-head"><h3 id="booking-month" aria-live="polite"></h3><div class="booking-calendar-controls"><button id="booking-prev" type="button" aria-label="Previous month">←</button><button id="booking-next" type="button" aria-label="Next month">→</button></div></div><div id="booking-days" class="booking-days" role="group" aria-label="Available consultation dates"></div></div><div class="booking-time-step"><h3 id="booking-time-heading">Available times</h3><p id="booking-time-empty">Choose an available day to see times. All times are Eastern.</p><div id="booking-times" class="booking-times" aria-label="Available times"></div></div></div>
+      <form id="booking-form" class="booking-form" autocomplete="on" hidden>
+        <div class="booking-head"><div><span class="booking-step">02 / TELL US ABOUT IT</span><h2>What should we know?</h2></div><span id="booking-selected" class="booking-selected"></span></div>
+        <div class="booking-fields"><label>Full name <b>*</b><input name="name" autocomplete="name" required maxlength="120"></label><label>Email address <b>*</b><input name="email" type="email" autocomplete="email" required maxlength="200"></label><label>Phone number <b>*</b><input name="phone" type="tel" autocomplete="tel" required maxlength="40"></label><label>Company or production<input name="company" maxlength="150"></label><label>Project name <b>*</b><input name="project_title" required maxlength="180" placeholder="Production or project name"></label><label>Where will you need us? <b>*</b><input name="location" required maxlength="180" placeholder="City and state"></label><div class="booking-date-field" data-project-date="project_start"><label id="project-start-label">Ideal project start</label><input type="hidden" name="project_start"><button type="button" class="booking-date-trigger" aria-labelledby="project-start-label project-start-value" aria-expanded="false"><span id="project-start-value">Choose date</span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18"/></svg></button></div><div class="booking-date-field" data-project-date="project_end"><label id="project-end-label">Ideal project end</label><input type="hidden" name="project_end"><button type="button" class="booking-date-trigger" aria-labelledby="project-end-label project-end-value" aria-expanded="false"><span id="project-end-value">Choose date</span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18"/></svg></button></div></div>
+        <fieldset class="booking-services"><legend>What are you planning? <b>*</b></legend><div><label><input type="checkbox" name="service" value="Theatre Sound Design">Theatre sound design</label><label><input type="checkbox" name="service" value="Live Show Audio">Live show audio</label><label><input type="checkbox" name="service" value="Recording / Post-production">Recording &amp; post</label><label><input type="checkbox" name="service" value="Other">Something else</label></div></fieldset>
+        <label class="booking-description">Tell us about your production <b>*</b><textarea name="vision" required maxlength="5000" rows="5" placeholder="What are you making, when is it happening, and what would a successful result sound like?"></textarea></label>
+        <button class="booking-submit" id="booking-submit" type="submit"><span>Sign in to confirm</span><span aria-hidden="true">→</span></button>
+        <p class="booking-legal">By booking, you agree that Gardon Sound may send a calendar invitation and contact you about this request. Scheduling is handled through Odom Audio Visual, Inc.</p>
+        <p id="booking-result" class="booking-result" role="status" aria-live="polite"></p>
+      </form>
+      <div class="booking-auth" id="booking-auth"><h3 id="booking-auth-title">Sign in to confirm</h3><p>A verified account is required to reserve a time. Your request will be reviewed by the Gardon Sound team through Odom Audio Visual’s operations portal.</p><form id="booking-auth-form" autocomplete="on"><label>Email address<input name="email" type="email" autocomplete="email" required></label><label>Password<input name="password" type="password" autocomplete="current-password" minlength="8" required></label><div class="booking-auth-actions"><button id="booking-auth-submit" type="submit">Sign in</button><a href="#booking-auth" class="booking-auth-switch" id="booking-auth-switch">New here? Create an account</a></div></form><p id="booking-auth-status" class="booking-result" role="status" aria-live="polite"></p></div>
+      <div class="booking-success" hidden role="status" aria-live="polite"></div>
+    </section>
+  </div></main>
+  <footer class="wrap"><a class="brand brand-image" href="/" aria-label="Gardon Sound home"><img class="brand-symbol" src="../assets/gardon-monogram.png" alt=""><img class="brand-wordmark" src="../assets/gardon-wordmark-v2.png" alt="Gardon Sound"></a><span>NEW YORK · THEATRE &amp; PERFORMANCE SOUND</span><div class="footer-legal"><span>© <span id="year">2026</span> GARDON SOUND</span><span>Site operated by <a href="https://www.odomav.com/">Odom Audio Visual, Inc.</a></span></div></footer>
+</body>
+</html>
