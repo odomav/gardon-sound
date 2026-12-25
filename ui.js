@@ -4,8 +4,8 @@
   if (!header) return;
   const make = (cls) => { const el = document.createElement('div'); el.className = cls; el.setAttribute('aria-hidden', 'true'); document.body.appendChild(el); return el; };
   const bar = make('progress');
-  const lite = matchMedia('(max-width: 900px), (pointer: coarse)');
-  if (lite.matches) { make('mask'); make('mask mask-b'); }
+  // plain strips behind the floating bars: nothing to recalculate while scrolling
+  make('mask'); make('mask mask-b');
   const measure = () => {
     document.documentElement.style.setProperty('--mask', `${Math.round(header.offsetHeight + (innerWidth <= 640 ? 14 : 24))}px`);
     const tabs = document.querySelector('.tabbar');
@@ -15,17 +15,6 @@
   const update = () => {
     const max = document.documentElement.scrollHeight - innerHeight;
     bar.style.transform = `scaleX(${max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0})`;
-    // clip content at the floating bars, so the background stays visible around them
-    if (lite.matches) return; // phones use two plain strips instead, which scroll smoothly
-    const css = getComputedStyle(document.documentElement);
-    const top = parseFloat(css.getPropertyValue('--mask')) || 0;
-    const bottom = parseFloat(css.getPropertyValue('--mask-b')) || 0;
-    document.querySelectorAll('main, .foot, body > footer').forEach((el) => {
-      const box = el.getBoundingClientRect();
-      const t = Math.max(0, top - box.top);
-      const b = Math.max(0, box.bottom - (innerHeight - bottom));
-      el.style.clipPath = t || b ? `inset(${t}px 0 ${b}px 0)` : '';
-    });
   };
   document.querySelectorAll('.cta-call').forEach((el) => el.addEventListener('pointermove', (e) => {
     const b = el.getBoundingClientRect();
@@ -75,17 +64,17 @@
 // cards rise into place as you reach them
 (() => {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
-  const cards = [...document.querySelectorAll('main > section, .foot, main article, .run li, .how li')]
+  const cards = [...document.querySelectorAll('main > section, .foot')]
     .filter((el) => el.getBoundingClientRect().top > innerHeight * .92);
   const seen = new IntersectionObserver((entries) => {
     let n = 0;
     entries.forEach((e) => {
       if (!e.isIntersecting && e.boundingClientRect.top > 0) return;
       seen.unobserve(e.target);
-      e.target.style.transitionDelay = `${Math.min(n++, 4) * 90}ms`;
+      e.target.style.transitionDelay = `${Math.min(n++, 3) * 50}ms`;
       e.target.classList.add('in');
-      setTimeout(() => { e.target.classList.remove('reveal', 'in'); e.target.style.transitionDelay = ''; }, 1400);
+      setTimeout(() => { e.target.classList.remove('reveal', 'in'); e.target.style.transitionDelay = ''; }, 800);
     });
-  }, { rootMargin: '0px 0px -6% 0px' });
+  }, { rootMargin: '0px 0px 80px 0px' });
   cards.forEach((el) => { el.classList.add('reveal'); seen.observe(el); });
 })();
