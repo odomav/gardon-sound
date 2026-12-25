@@ -353,3 +353,6 @@ main>section.stage::before{background:linear-gradient(transparent 62%,var(--shad
 @media all{.top,.tabbar{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:var(--bar)}}
 
 .cues li{cursor:pointer}.cues li:hover{background:var(--lift)}
+
+canvas.mask{width:100%;display:block}
+@media(min-width:641px){canvas.mask-b{display:none}}

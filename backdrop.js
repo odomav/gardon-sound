@@ -16,6 +16,7 @@
     c.width = W * d; c.height = H * d;
     x.setTransform(d, 0, 0, d, 0, 0);
     paint(last / 1000);
+    cover();
   };
   // sound waves travelling across the room
   const paint = (t) => {
@@ -36,8 +37,23 @@
       }
     }
   };
+  // The strips above and below the floating bars hide scrolling content, but show
+  // the same background, so no solid band appears across the page.
+  const strips = [...document.querySelectorAll('canvas.mask')];
+  const page = getComputedStyle(document.body).backgroundColor;
+  const cover = () => strips.forEach((el) => {
+    const h = el.clientHeight;
+    if (!h || !W) return;
+    const d = c.width / W, sh = Math.round(h * d);
+    if (el.width !== c.width || el.height !== sh) { el.width = c.width; el.height = sh; }
+    const g = el.getContext('2d');
+    g.fillStyle = page;
+    g.fillRect(0, 0, el.width, el.height);
+    const from = el.classList.contains('mask-b') ? c.height - sh : 0;
+    g.drawImage(c, 0, from, c.width, sh, 0, 0, el.width, sh);
+  });
   const tick = (now) => {
-    if (now - last > (phone ? 110 : 45) && !document.hidden) { last = now; paint(now / 1000); }
+    if (now - last > (phone ? 110 : 45) && !document.hidden) { last = now; paint(now / 1000); cover(); }
     requestAnimationFrame(tick);
   };
   addEventListener('resize', size);

@@ -4,8 +4,10 @@
   if (!header) return;
   const make = (cls) => { const el = document.createElement('div'); el.className = cls; el.setAttribute('aria-hidden', 'true'); document.body.appendChild(el); return el; };
   const bar = make('progress');
-  // plain strips behind the floating bars: nothing to recalculate while scrolling
-  make('mask'); make('mask mask-b');
+  // strips behind the floating bars (painted by backdrop.js): nothing to recalculate on scroll
+  ['mask', 'mask mask-b'].forEach((cls) => {
+    const el = document.createElement('canvas'); el.className = cls; el.setAttribute('aria-hidden', 'true'); document.body.appendChild(el);
+  });
   const measure = () => {
     document.documentElement.style.setProperty('--mask', `${Math.round(header.offsetHeight + (innerWidth <= 640 ? 14 : 24))}px`);
     const tabs = document.querySelector('.tabbar');
