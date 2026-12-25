@@ -90,3 +90,21 @@
   measure();
   fade();
 })();
+
+// buttons answer the moment a finger lands, and stay pressed long enough to see
+(() => {
+  const what = 'a.cta, .btn, button, summary, .tabbar a, [role="button"]:not(g)';
+  let held = null, since = 0;
+  const release = () => {
+    const el = held;
+    if (!el) return;
+    held = null;
+    setTimeout(() => el.classList.remove('pressed'), Math.max(0, 140 - (performance.now() - since)));
+  };
+  addEventListener('pointerdown', (e) => {
+    release();
+    held = e.target.closest?.(what);
+    if (held) { since = performance.now(); held.classList.add('pressed'); }
+  }, { passive: true });
+  ['pointerup', 'pointercancel', 'scroll'].forEach((t) => addEventListener(t, release, { passive: true }));
+})();

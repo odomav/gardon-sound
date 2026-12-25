@@ -404,3 +404,13 @@ html{--mask:136px}
 .progress{height:3.5px;bottom:6px}
 html{--mask:144px}
 @media(max-width:640px){.top{padding-bottom:16px}.progress{height:3px;bottom:5px}html{--mask:124px}}
+
+/* the brandmark is the backdrop for "Tell us about your show" */
+.consultation-intro>img{right:2%;top:50%;width:min(54%,500px);height:auto;transform:translateY(-50%);opacity:.2;filter:none}
+@media(max-width:620px){.consultation-intro>img{right:50%;width:94%;transform:translate(50%,-50%);opacity:.1}}
+
+/* press feedback */
+a.cta,.btn,button,summary,.tabbar a,[role="button"]{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.pressed{scale:.93;filter:brightness(1.35);transition:scale 50ms,filter 50ms!important}
+.tabbar a.pressed{scale:.86}
+@media(prefers-reduced-motion:reduce){.pressed{scale:1}}
