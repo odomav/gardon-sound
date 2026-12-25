@@ -443,3 +443,12 @@ a.cta,.btn,button,summary,.tabbar a,[role="button"]{touch-action:manipulation;-w
 .cta-call:hover .eq b,.cta-call:focus-visible .eq b,.cta-call.pressed .eq b{animation:meter .7s ease-in-out infinite alternate}
 @keyframes meter{from{transform:scaleY(.12)}to{transform:scaleY(.95)}}
 @media(prefers-reduced-motion:reduce){.eq b{animation:none!important;transform:scaleY(.4)}}
+
+/* call effect: only while .live, about a second and a half */
+.cta-call:hover svg,.cta-call:focus-visible svg{animation:none}
+.cta-call svg{animation:none}.top nav a.cta-call.live>svg{animation:ring .8s ease-in-out 2}
+@media(prefers-reduced-motion:reduce){.top nav a.cta-call.live>svg{animation:none}}
+.top nav a.cta-call:hover .eq,.top nav a.cta-call:focus-visible .eq,.top nav a.cta-call.pressed .eq{opacity:0}
+.cta-call:hover .eq b,.cta-call:focus-visible .eq b,.cta-call.pressed .eq b{animation-name:none}
+.top nav a.cta-call.live .eq{opacity:1}
+.top nav a.cta-call.live .eq b{animation-name:meter;animation-timing-function:ease-in-out;animation-iteration-count:infinite;animation-direction:alternate}

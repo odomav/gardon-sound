@@ -116,3 +116,15 @@ document.querySelectorAll('.cta-call').forEach((btn) => {
   meter.innerHTML = Array.from({ length: 22 }, (_, n) => `<b style="animation-delay:-${((n * 37) % 90) / 100}s;animation-duration:${.55 + ((n * 7) % 5) / 10}s"></b>`).join('');
   btn.appendChild(meter);
 });
+
+// the call button effect plays briefly, then rests (a tap on a phone leaves "hover" stuck on)
+document.querySelectorAll('.cta-call').forEach((btn) => {
+  let timer = 0;
+  const rest = () => { clearTimeout(timer); btn.classList.remove('live'); };
+  const play = () => { rest(); btn.classList.add('live'); timer = setTimeout(rest, 1600); };
+  btn.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') play(); });
+  btn.addEventListener('pointerdown', play);
+  btn.addEventListener('focus', () => { if (btn.matches(':focus-visible')) play(); });
+  btn.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') rest(); });
+  addEventListener('pageshow', rest);
+});
