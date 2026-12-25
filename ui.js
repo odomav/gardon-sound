@@ -77,3 +77,16 @@
   }, { rootMargin: '0px 0px 80px 0px' });
   cards.forEach((el) => { el.classList.add('reveal'); seen.observe(el); });
 })();
+
+// the fade under the nav grows in over the first stretch of scrolling
+(() => {
+  const nav = document.querySelector('.top');
+  if (!nav) return;
+  const root = document.documentElement.style;
+  const measure = () => root.setProperty('--nav-end', `${(parseFloat(getComputedStyle(nav).top) || 0) + nav.offsetHeight}px`);
+  const fade = () => root.setProperty('--fade', Math.min(1, Math.max(0, scrollY / 70)).toFixed(2));
+  addEventListener('scroll', fade, { passive: true });
+  addEventListener('resize', measure);
+  measure();
+  fade();
+})();
