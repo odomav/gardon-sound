@@ -165,7 +165,7 @@ button,.btn,.product-cta{font-family:"Garamond",Georgia,serif!important}
 .show{text-align:center}
 .show strong{font:400 1.05rem/1.3 "Caslon",serif}
 .duo{margin-inline:auto;text-align:center;gap:56px}
-.duo img{margin-inline:auto;border-radius:999px 999px 0 0;aspect-ratio:4/5;max-width:250px;padding:7px;border:1px solid var(--amber);filter:sepia(.18)}
+.duo img{margin-inline:auto;border-radius:22px;aspect-ratio:1;max-width:260px;border:1px solid var(--line)}
 .maker{border-radius:0;border-width:1px 0}
 .curtain{background:var(--cyc);border-top:3px double var(--rule)}
 .faq summary{font-size:1.15rem}
@@ -177,3 +177,55 @@ button,.btn,.product-cta{font-family:"Garamond",Georgia,serif!important}
 
 @media(min-width:1900px){:root{--pad:calc(50vw - 620px)}body{font-size:19px}}
 .house canvas{-webkit-mask-image:radial-gradient(closest-side,#000 80%,transparent 100%);mask-image:radial-gradient(farthest-side at 50% 40%,#000 72%,transparent 100%)}
+
+/* ===== app panels: every section is its own surface ===== */
+body{padding:0 12px}
+.top{position:sticky;top:10px;z-index:15;max-width:1180px;margin:10px auto 14px;padding:10px 12px 10px 22px;border:1px solid var(--line);border-radius:20px;background:var(--bar);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);box-shadow:0 14px 40px rgba(0,0,0,.45)}
+main>section,main>section.where,main>section.hide{max-width:1180px;margin:0 auto 14px;padding:clamp(20px,4vw,52px);border:1px solid var(--line);border-radius:26px;background:var(--surface);overflow:hidden}
+.foot{max-width:1180px;margin:0 auto 14px;border:1px solid var(--line);border-radius:22px;background:var(--surface);padding:26px clamp(20px,4vw,40px)}
+.btn,.top .btn{border-radius:12px}
+.faq{border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin-bottom:8px}
+.consultation-page{padding:0 0 14px!important;min-height:0!important;background:none!important}
+.consultation-shell{width:min(100%,1180px)}
+.consultation-intro,.consultation-card{border:1px solid var(--line)!important;border-radius:26px!important;background:var(--surface)!important}
+.tabbar{display:none}
+@media(max-width:640px){
+ body{padding:0 8px 82px}
+ .top{top:6px;margin:6px auto 8px;padding:8px 8px 8px 16px;border-radius:18px}
+ .top .btn{display:none}
+ .top{min-height:56px}
+ main>section,main>section.where,main>section.hide,.foot{margin-bottom:8px;border-radius:22px;padding:22px 18px}
+ .tabbar{display:grid;grid-template-columns:repeat(var(--tabs,5),1fr);position:fixed;z-index:20;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));padding:9px 4px;border:1px solid var(--line);border-radius:22px;background:var(--bar);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+ .tabbar a{display:flex;flex-direction:column;align-items:center;gap:3px;text-decoration:none;font-size:11px;color:var(--soft,var(--muted))}
+ .tabbar a[aria-current]{color:var(--accent)}
+ .tabbar svg{width:22px;height:22px}
+}
+/* gardon: readable, warm, crafted */
+@font-face{font-family:"Playfair";src:url(/fonts/playfair-display.woff2) format("woff2");font-weight:400 900;font-display:swap}
+@font-face{font-family:"DMSans";src:url(/fonts/dm-sans.woff2) format("woff2");font-weight:100 1000;font-display:swap}
+:root{--deep:#070606;--paper:#f4efe5;--soft:#c3bbac;--amber:#c9ab72;--accent:#c9ab72;--line:rgba(201,171,114,.2);--surface:linear-gradient(160deg,#1a1714,#100e0c 80%);--bar:rgba(22,19,16,.9);--rule:rgba(201,171,114,.22);--tabs:4}
+body{font:400 16.5px/1.65 "DMSans",system-ui,sans-serif;color:var(--paper)}
+button,.btn,input,textarea{font-family:"DMSans",system-ui,sans-serif!important}
+h1,h2,h3,.show strong,.consultation-intro h1,.booking-head h2{font-family:"Playfair",Georgia,serif!important;font-weight:500!important;letter-spacing:-.01em!important}
+h1{font-size:clamp(2.4rem,4.2vw,3.6rem)}
+.stage h1{font-size:clamp(2.6rem,4.4vw,3.7rem)}
+.stage h1 small,.page-head h1 small{font:600 .92rem "DMSans",sans-serif;color:var(--amber)}
+.stage .lead,.page-head p,.hide p{font-size:1.06rem;color:var(--soft)}
+.run p,.duo p,.show span,.cues li{font-size:15px}
+.top nav{font:500 15px "DMSans",sans-serif}
+.top{border-bottom:1px solid var(--line)}
+main>section.stage{display:grid;background:radial-gradient(90% 80% at 78% 0%,#2a2218,#100e0c 70%)}
+.board{border-radius:18px;outline:0;border-color:var(--line)}
+.go{border-radius:12px}.mute{border-radius:12px}
+.run{border:0;gap:10px}
+.run li,.run li+li{border:1px solid var(--line);border-radius:18px;padding:20px 16px;background:#0e0c0a}
+.post{text-align:center;margin:26px auto 0;padding:0}
+.rows{gap:12px}
+.rows article{border:1px solid var(--line);border-radius:18px;padding:20px;background:#0e0c0a}
+.show img{border-radius:14px}
+.maker{border:1px solid var(--line);border-radius:16px}
+.curtain{text-align:center}
+@media(max-width:900px){main>section.stage{display:flex}}
+@media(max-width:680px){.run{gap:8px}.desk{padding:10px}}
+
+.faqs,main>section.faqs{max-width:1180px}
