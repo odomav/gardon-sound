@@ -277,9 +277,6 @@ main>section.stage{grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp
 .qa{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px;align-items:start}.qa .faq{margin:0}
 @media(max-width:760px){#design .rows{grid-template-columns:1fr}#design .rows article,#design .rows article:nth-child(n+4){grid-column:auto}.qa{grid-template-columns:1fr}}
 
-.top .btn.call{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;font-weight:700}
-.call svg{width:16px;height:16px;flex:none;fill:currentColor}
-@media(max-width:640px){.top .btn.call{display:inline-flex;padding:9px 12px;font-size:13.5px}.top{padding-left:12px}.top .logo{min-width:0}}
 
 /* a real room behind the hall model, and flatter, quieter surfaces */
 :root{--surface:#131110;--line:rgba(236,228,212,.13)}
@@ -291,4 +288,28 @@ main>section.stage{background:linear-gradient(90deg,rgba(10,8,7,.86) 0%,rgba(10,
 .stage .lead,.house figcaption{color:#e9e3d6}
 .house figcaption{text-shadow:0 1px 6px #000}
 @media(max-width:900px){main>section.stage{background:linear-gradient(rgba(10,8,7,.78),rgba(10,8,7,.82)),url(/assets/auditorium-hero.jpg) center top/cover}}
-@media(max-width:380px){.logo img:last-child{width:96px}.logo img:first-child{width:30px;height:30px}.top .btn.call{padding:8px 9px;font-size:12.5px;gap:6px}}
+
+/* header actions */
+.top nav{display:flex;align-items:center}
+.top nav a.cta{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 16px;border-radius:12px;font-weight:700;font-size:14px;white-space:nowrap;text-decoration:none!important;isolation:isolate}
+.cta+.cta{margin-left:-10px}
+.cta .short{display:none}
+.top nav a.cta-book{color:var(--cta-ink)!important;border:1px solid var(--line);background:transparent}
+.trace{position:absolute;inset:-1px;width:calc(100% + 2px);height:calc(100% + 2px);overflow:visible;pointer-events:none}
+.trace rect{width:calc(100% - 2px);height:calc(100% - 2px);fill:none;stroke:var(--trace);stroke-width:2;stroke-dasharray:100;stroke-dashoffset:100;transition:stroke-dashoffset .7s cubic-bezier(.6,0,.3,1);animation:hello 2.6s .8s ease both}
+.cta-book:hover .trace rect,.cta-book:focus-visible .trace rect{stroke-dashoffset:0;animation:none}
+@keyframes hello{0%{stroke-dashoffset:100}40%,65%{stroke-dashoffset:0}100%{stroke-dashoffset:-100}}
+.top nav a.cta-call{background:var(--accent);color:#15100a!important;border:1px solid var(--accent)}
+.cta-call svg{width:16px;height:16px;flex:none;fill:currentColor}
+.cta-call:hover svg,.cta-call:focus-visible svg{animation:ring .9s ease-in-out infinite}
+@keyframes ring{0%,55%,100%{transform:rotate(0)}8%{transform:rotate(-18deg)}16%{transform:rotate(15deg)}24%{transform:rotate(-12deg)}32%{transform:rotate(9deg)}42%{transform:rotate(-4deg)}}
+@media(max-width:1020px){.top nav a:not(.cta){display:none}}
+@media(max-width:640px){.top nav{gap:8px}.cta+.cta{margin-left:0}.top nav a.cta{display:inline-flex;height:38px;padding:0 12px;font-size:13px}.cta .long,.cta .num{display:none}.cta .short{display:inline}.top nav a.cta-call{width:38px;padding:0}}
+@media(max-width:380px){.top nav{gap:6px}.top nav a.cta{padding:0 9px;font-size:12px}.top nav a.cta-call{width:36px;padding:0}}
+@media(prefers-reduced-motion:reduce){.trace rect{animation:none;transition:none}.cta-call:hover svg,.cta-call::before,.cta-call::after{animation:none!important}}
+:root{--trace:#f4e2b8;--cta-ink:#f4efe5}
+.cta-call::before,.cta-call::after{content:"";position:absolute;inset:-1px;border-radius:12px;border:1.5px solid var(--accent);opacity:0;pointer-events:none}
+.cta-call:hover::before,.cta-call:focus-visible::before{animation:wave 1.2s ease-out infinite}
+.cta-call:hover::after,.cta-call:focus-visible::after{animation:wave 1.2s .6s ease-out infinite}
+@keyframes wave{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(1.22,1.6)}}
+@media(max-width:360px){.logo img:last-child{width:78px}.logo{gap:6px}.top{padding-left:9px;padding-right:7px}}
