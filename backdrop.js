@@ -7,8 +7,11 @@
   const x = c.getContext('2d');
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let W = 0, H = 0, last = 0;
+  // phones get a lighter layer: fewer pixels and fewer frames, so they stay cool
+  const phone = matchMedia('(max-width: 900px), (pointer: coarse)').matches;
   const size = () => {
-    const d = Math.min(devicePixelRatio || 1, 1.5);
+    const d = phone ? .75 : 1;
+    if (phone && c.width && innerWidth === W) return; // the address bar sliding is not a resize
     W = innerWidth; H = innerHeight;
     c.width = W * d; c.height = H * d;
     x.setTransform(d, 0, 0, d, 0, 0);
@@ -34,10 +37,10 @@
     }
   };
   const tick = (now) => {
-    if (now - last > 32) { last = now; paint(now / 1000); }
+    if (now - last > (phone ? 110 : 45) && !document.hidden) { last = now; paint(now / 1000); }
     requestAnimationFrame(tick);
   };
   addEventListener('resize', size);
-  size();
-  if (!still) requestAnimationFrame(tick);
+  const begin = () => { size(); if (!still) requestAnimationFrame(tick); };
+  addEventListener('load', () => setTimeout(begin, 200), { once: true });
 })();

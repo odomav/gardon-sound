@@ -60,15 +60,21 @@
     { color: [128, 205, 154], from: 'R', fire: ['R', 'side', 'front'], only: (s) => s.x > 505, waves: 2, gain: 1,
       text: 'A phone rings stage left. Only that side of the house fires, so it sounds like it is over there.' },
     { color: [226, 142, 122], from: 'C', fire: ['C', 'front', 'under', 'delay1', 'delay2'], waves: 1, gain: .8,
-      text: 'An actor whispers. Fills and delays carry it to the last row without it ever getting loud.' }
+      text: 'An actor whispers. Fills and delays carry it to the last row without it ever getting loud.' },
+    { color: [202, 154, 232], from: 'rear', fire: ['rear'], timing: () => 0, waves: 2, gain: 1,
+      text: 'A knock behind the audience. Only the rear speakers fire, so heads turn to the back of the house.' },
+    { color: [255, 236, 190], from: 'C', fire: ['L', 'C', 'R', 'sub', 'front', 'side', 'under', 'delay1', 'delay2', 'rear'], together: true, waves: 1, gain: 1,
+      text: 'The long throws from the stage fire first and the closer speakers wait, so every seat is hit at the same moment.' }
   ];
   const SPEED = 330;
+  // the longest throw sets the moment everything lands
+  const LONGEST = 720;
   const src = (key) => speakers.find((s) => s.group === key);
   const firing = (cue) => speakers.filter((s) => cue.fire.includes(s.group) && (!cue.only || cue.only(s)));
   // Each speaker fires when the sound from the source would have reached it.
   cues.forEach((cue) => {
     const o = src(cue.from);
-    cue.list = firing(cue).map((s) => ({ s, delay: Math.hypot(s.x - o.x, s.y - o.y) / SPEED }));
+    cue.list = firing(cue).map((s) => ({ s, delay: cue.together ? (LONGEST - s.reach) / SPEED : cue.timing ? cue.timing(s) : Math.hypot(s.x - o.x, s.y - o.y) / SPEED }));
     cue.hit = seats.map((p) => {
       let best = Infinity;
       cue.list.forEach(({ s, delay }) => {
@@ -77,7 +83,7 @@
         if (off > Math.PI) off = 2 * Math.PI - off;
         if (d < s.reach && off < s.spread) best = Math.min(best, delay + d / SPEED);
       });
-      return best;
+      return cue.together ? LONGEST / SPEED : best;
     });
     cue.end = Math.max(...cue.list.map((c) => c.delay + c.s.reach / SPEED)) + cue.waves * .3 + 2;
   });
@@ -313,12 +319,20 @@
     if (index === 0) [784, 659, 523].forEach((f, i) => tone(f, i * .34, 1.1, .5));
     if (index === 1) noise(3.6, 'lowpass', 260, (p) => Math.min(1, p * 14) * Math.pow(1 - p, 1.6) * (.7 + .3 * Math.sin(p * 40)) * 2.2);
     if (index === 2) for (const at0 of [0, 1.3]) for (let i = 0; i < 14; i++) { tone(1320, at0 + i * .05, .06, .25); tone(1650, at0 + i * .05, .06, .18); }
+    if (index === 4) [0, .32, .64].forEach((at0) => { tone(150, at0, .2, .9); tone(95, at0, .24, .8); });
+    if (index === 5) [65, 130, 196, 262, 330, 392].forEach((f) => tone(f, LONGEST / SPEED, 2.2, .22));
     if (index === 3) noise(1.5, 'bandpass', 2400, (p) => .22 * Math.pow(Math.abs(Math.sin(p * Math.PI * 4)), 2) * (1 - p * .5));
   }
 
   function standby() {
     rows.forEach((row, i) => (i === next ? row.setAttribute('aria-current', 'step') : row.removeAttribute('aria-current')));
   }
+  // tap any line in the cue list to run it
+  rows.forEach((row, i) => { row.tabIndex = 0; row.setAttribute('role', 'button');
+    const run = () => { next = i; go.click(); };
+    row.addEventListener('click', run);
+    row.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); run(); } });
+  });
   go.addEventListener('click', () => {
     live = cues[next]; start = performance.now();
     rows.forEach((row, i) => row.classList.toggle('fired', i === next));

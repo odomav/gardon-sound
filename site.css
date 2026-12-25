@@ -280,14 +280,14 @@ main>section.stage{grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp
 
 /* a real room behind the hall model, and flatter, quieter surfaces */
 :root{--surface:#131110;--line:rgba(236,228,212,.13)}
-main>section.stage{background:linear-gradient(90deg,rgba(10,8,7,.86) 0%,rgba(10,8,7,.6) 45%,rgba(10,8,7,.36) 100%),url(/assets/auditorium-hero.jpg) center/cover}
+main>section.stage{background:linear-gradient(90deg,rgba(10,8,7,.86) 0%,rgba(10,8,7,.6) 45%,rgba(10,8,7,.36) 100%),url(/assets/hero-wide.webp) center/cover}
 .stage .plan{background:rgba(9,8,7,.84);border-color:rgba(255,255,255,.16)}
 .stage .board{background:rgba(12,10,8,.9)}
 .stage h1{text-wrap:balance}
 .stage h1 small,.page-head h1 small{color:#e7d7b4}
 .stage .lead,.house figcaption{color:#e9e3d6}
 .house figcaption{text-shadow:0 1px 6px #000}
-@media(max-width:900px){main>section.stage{background:linear-gradient(rgba(10,8,7,.78),rgba(10,8,7,.82)),url(/assets/auditorium-hero.jpg) center top/cover}}
+@media(max-width:900px){main>section.stage{background:linear-gradient(rgba(10,8,7,.78),rgba(10,8,7,.82)),url(/assets/hero-wide.webp) center top/cover}}
 
 /* header actions */
 .top{gap:16px;min-height:0;padding:10px 10px 10px 18px}
@@ -322,7 +322,7 @@ main>section.curtain{background:rgba(23,20,15,.72)}
 @media(max-width:380px){.logo img:first-child{width:28px;height:28px}.logo img:last-child{width:84px}}
 @media(max-width:340px){.logo img:last-child{width:68px}}
 /* the whole auditorium, so both hung line arrays show; headline sits between them */
-main>section.stage{--shade:#0c0a09;display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);grid-template-areas:"title title" "lead lead" "board house";column-gap:clamp(20px,3vw,40px);row-gap:14px;align-items:start;padding-top:0;background-color:var(--shade);background-image:radial-gradient(36% 30% at 50% 21%,rgba(8,6,5,.94),rgba(8,6,5,.74) 62%,transparent),linear-gradient(rgba(8,6,5,.12),rgba(8,6,5,.12)),url(/assets/auditorium-hero.jpg);background-repeat:no-repeat;background-origin:border-box;background-position:top center;background-size:100% auto,100% auto,100% auto}
+main>section.stage{--shade:#0c0a09;display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);grid-template-areas:"title title" "lead lead" "board house";column-gap:clamp(20px,3vw,40px);row-gap:14px;align-items:start;padding-top:0;background-color:var(--shade);background-image:radial-gradient(36% 30% at 50% 21%,rgba(8,6,5,.94),rgba(8,6,5,.74) 62%,transparent),linear-gradient(rgba(8,6,5,.12),rgba(8,6,5,.12)),url(/assets/hero-wide.webp);background-repeat:no-repeat;background-origin:border-box;background-position:top center;background-size:100% auto,100% auto,100% auto}
 .stage>div{display:contents}
 .stage h1{grid-area:title;justify-self:center;text-align:center;max-width:min(620px,62%);margin:0;padding-top:clamp(48px,9vw,112px);text-shadow:0 2px 18px rgba(0,0,0,.85)}
 .stage .lead{grid-area:lead;justify-self:center;text-align:center;max-width:min(520px,56%);margin:0 0 clamp(36px,6vw,84px);text-shadow:0 1px 10px #000}
@@ -332,14 +332,24 @@ main>section.stage{--shade:#0c0a09;display:grid;grid-template-columns:minmax(0,3
 main>section.stage{position:relative;isolation:isolate}
 main>section.stage::before{content:"";position:absolute;z-index:-1;left:0;right:0;top:0;aspect-ratio:1983/793;background:linear-gradient(transparent 62%,var(--shade) 99.5%);pointer-events:none}
 @media(max-width:900px){
- main>section.stage{display:flex;flex-direction:column;align-items:stretch;gap:12px;padding-top:42vw;background-image:url(/assets/auditorium-hero.jpg);background-size:100% auto}
+ main>section.stage{display:flex;flex-direction:column;align-items:stretch;gap:12px;padding-top:42vw;background-image:url(/assets/hero-wide.webp);background-size:100% auto}
  .stage h1{max-width:none;padding-top:0;align-self:center}
  .stage .lead{max-width:34em;margin:0 auto 6px;align-self:center}
  .stage .house{order:1;max-width:520px;margin:0 auto}
  .stage .board{order:2;max-width:520px;width:100%;margin:6px auto 0}
 }
 /* one even shade over the whole photo, no glow or shadow behind the words */
-main>section.stage{background-image:linear-gradient(rgba(8,6,5,.66),rgba(8,6,5,.66)),url(/assets/auditorium-hero.jpg);background-size:100% 100%,100% auto}
+main>section.stage{background-image:linear-gradient(rgba(8,6,5,.66),rgba(8,6,5,.66)),url(/assets/hero-wide.webp);background-size:100% 100%,100% auto}
 main>section.stage::before{background:linear-gradient(transparent 62%,var(--shade) 99.5%)}
 .stage h1,.stage h1 small,.stage .lead,.house figcaption{text-shadow:none}
-@media(max-width:900px){main>section.stage{background-image:linear-gradient(rgba(8,6,5,.5),rgba(8,6,5,.5)),url(/assets/auditorium-hero.jpg)}}
+@media(max-width:900px){main>section.stage{background-image:linear-gradient(rgba(8,6,5,.5),rgba(8,6,5,.5)),url(/assets/hero-wide.webp)}}
+
+@media(max-width:900px){main>section.stage{background-image:linear-gradient(rgba(8,6,5,.5),rgba(8,6,5,.5)),url(/assets/hero-small.webp)}}
+
+/* card reveal */
+.reveal{opacity:0;transform:translateY(34px) scale(.98)}
+.reveal.in{opacity:1;transform:none;transition:opacity .7s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+/* lighter on phones: no blur behind the bars */
+@media(max-width:900px),(pointer:coarse){.top,.tabbar{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:var(--bar)}}
+
+.cues li{cursor:pointer}.cues li:hover{background:var(--lift)}
