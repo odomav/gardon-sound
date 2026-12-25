@@ -366,3 +366,18 @@ body{background-color:#070606;background-image:url(/assets/waves.svg);background
 @media(max-width:640px){.top{top:auto;margin-top:8px;border-radius:22px}}
 :root{--top-a:rgba(19,17,16,.82);--top-b:rgba(19,17,16,.82)}
 @media(max-width:640px){.tabbar{background:#131110!important}}
+
+/* the nav card stays in place */
+html{--mask:88px}
+.top{position:sticky;top:10px;z-index:30;background:#141211;box-shadow:0 12px 28px rgba(0,0,0,.45)}
+.top::before{content:"";position:absolute;left:0;right:0;bottom:calc(100% + 1px);height:10px;background:#070606;pointer-events:none;border-radius:0 0 26px 26px/0 0 8px 8px}
+@media(max-width:640px){html{--mask:74px}.top{top:6px}.top::before{height:6px}}
+.progress{--p:0;position:absolute;z-index:1;top:auto;left:22px;right:22px;bottom:3px;width:auto;height:4px;background:none;transform:none;pointer-events:none}
+.progress::before,.progress::after{content:"";position:absolute;inset:0;border-radius:4px}
+.progress::after{clip-path:inset(0 calc(100% - var(--p) * 100%) 0 0)}
+@media(max-width:640px){.progress{left:14px;right:14px;bottom:2px;height:3px}}
+/* a level meter, like the one on a mixing desk */
+.progress::before,.progress::after{border-radius:0;-webkit-mask:repeating-linear-gradient(90deg,#000 0 7px,transparent 7px 10px);mask:repeating-linear-gradient(90deg,#000 0 7px,transparent 7px 10px)}
+.progress::before{background:rgba(236,228,212,.1)}
+.progress::after{background:linear-gradient(90deg,#8fbf8a 0%,#c9ab72 55%,#e0be78 80%,#d9735f 100%)}
+.progress i{display:none}
