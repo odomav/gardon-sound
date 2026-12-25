@@ -381,3 +381,16 @@ html{--mask:88px}
 .progress::before{background:rgba(236,228,212,.1)}
 .progress::after{background:linear-gradient(90deg,#8fbf8a 0%,#c9ab72 55%,#e0be78 80%,#d9735f 100%)}
 .progress i{display:none}
+/* slimmer meter, kept inside the nav card */
+.progress{left:28px;right:28px;bottom:4px;height:2px}
+.progress::before,.progress::after{-webkit-mask:repeating-linear-gradient(90deg,#000 0 4px,transparent 4px 7px);mask:repeating-linear-gradient(90deg,#000 0 4px,transparent 4px 7px)}
+@media(max-width:640px){.progress{left:18px;right:18px;bottom:3px;height:2px}}
+
+/* page background and the matching cover above the nav share one tile, so the cover is invisible */
+body{background-image:none}
+body::before,body::after{content:"";position:fixed;left:0;right:0;top:0;pointer-events:none;background:#070606 url(/assets/waves.svg) 0 0/1200px 640px repeat}
+body::before{bottom:0;z-index:-10}
+body::after{height:42px;z-index:29}
+.top::before{display:none}
+.skip:focus{z-index:40}
+@media(max-width:640px){body::after{height:34px}}
