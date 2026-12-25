@@ -424,7 +424,8 @@ a.cta,.btn,button,summary,.tabbar a,[role="button"]{touch-action:manipulation;-w
 .booking-time-step .booking-times{margin-top:12px}.booking-time-step .booking-times:empty{display:none}
 .booking-auth{padding-bottom:24px!important}
 @media(max-width:640px){
- .consultation-intro>img{right:16px;top:22px;width:92px;transform:none;opacity:.2}
+ .consultation-intro{padding-top:64px!important}
+ .consultation-intro>img{right:18px;top:-4px;width:92px;transform:none;opacity:.3}
  .consultation-card{padding-bottom:22px!important}
  .consultation-page{padding-bottom:16px!important}
  /* footer: centred, with the booking link as a proper button */
