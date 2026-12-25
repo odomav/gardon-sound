@@ -56,7 +56,9 @@
     btn.addEventListener('pointerleave', leave);
     btn.addEventListener('blur', leave);
     addEventListener('resize', shape);
-    setTimeout(() => draw().finished.then(() => setTimeout(() => { if (!held) fade(); }, 700)).catch(() => {}), 600);
+    const intro = () => setTimeout(() => draw().finished.then(() => setTimeout(() => { if (!held) fade(); }, 700)).catch(() => {}), 600);
+    if (document.documentElement.classList.contains('ready') || !document.documentElement.classList.contains('boot')) intro();
+    else addEventListener('page-ready', intro, { once: true });
   });
 })();
 
@@ -128,3 +130,20 @@ document.querySelectorAll('.cta-call').forEach((btn) => {
   btn.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') rest(); });
   addEventListener('pageshow', rest);
 });
+
+// show the page once the type and the pictures you see first are ready (never wait long)
+(() => {
+  const root = document.documentElement;
+  const go = () => requestAnimationFrame(() => { root.classList.add('ready'); dispatchEvent(new Event('page-ready')); });
+  if (!root.classList.contains('boot')) return;
+  const parsed = document.readyState === 'loading' ? new Promise((r) => addEventListener('DOMContentLoaded', r, { once: true })) : Promise.resolve();
+  const picture = (img) => img.decode ? img.decode().catch(() => {}) : Promise.resolve();
+  parsed.then(() => {
+    const first = [...document.querySelectorAll('.top img, .slides img.on, .consultation-intro > img')].map(picture);
+    document.querySelectorAll('link[rel="preload"][as="image"]').forEach((l) => {
+      if (l.href && (!l.media || matchMedia(l.media).matches)) { const i = new Image(); i.src = l.href; first.push(picture(i)); }
+    });
+    if (document.fonts) first.push(document.fonts.ready);
+    Promise.race([Promise.all(first), new Promise((r) => setTimeout(r, 1300))]).then(go);
+  });
+})();

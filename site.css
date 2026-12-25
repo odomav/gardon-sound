@@ -467,3 +467,9 @@ a.cta,.btn,button,summary,.tabbar a,[role="button"]{touch-action:manipulation;-w
  .foot-m p{margin:0;padding-top:16px;width:auto;max-width:none;border-top:1px solid var(--line);color:var(--muted,var(--soft));font-size:12.5px;line-height:1.9}
  .foot-m p a{color:inherit;text-decoration:underline;text-underline-offset:3px}
 }
+
+/* first load: the page arrives in one soft fade instead of piece by piece */
+html.boot body>header,html.boot body>main,html.boot body>footer,html.boot body>.tabbar{opacity:0}
+html.boot.ready body>header,html.boot.ready body>main,html.boot.ready body>footer,html.boot.ready body>.tabbar{opacity:1;animation:arrive .6s ease backwards}
+@keyframes arrive{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){html.boot.ready body>*{animation:none!important}}
