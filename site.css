@@ -432,3 +432,14 @@ a.cta,.btn,button,summary,.tabbar a,[role="button"]{touch-action:manipulation;-w
  .foot{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:24px 20px 22px}
  .foot a[href="/consultation/"]{order:-1;align-self:stretch;display:flex;align-items:center;justify-content:center;min-height:48px;margin-bottom:14px;border:1px solid var(--amber);border-radius:12px;color:var(--amber);font-weight:700;text-decoration:none}
 }
+/* one even gap above the bottom bar */
+@media(max-width:640px){body{padding-bottom:calc(71px + env(safe-area-inset-bottom))}.foot{margin-bottom:8px}}
+/* call hover: a meter inside the button instead of rings around it */
+.cta-call::before,.cta-call::after{display:none}
+.top nav a.cta-call{overflow:hidden}
+.top nav a.cta-call .eq{position:absolute;z-index:-1;left:9px;right:9px;bottom:0;height:70%;display:flex;align-items:flex-end;justify-content:space-between;opacity:0;transition:opacity .25s;pointer-events:none}
+.eq b{width:3px;height:100%;border-radius:2px 2px 0 0;background:rgba(21,16,10,.26);transform:scaleY(.18);transform-origin:bottom}
+.top nav a.cta-call:hover .eq,.top nav a.cta-call:focus-visible .eq,.top nav a.cta-call.pressed .eq{opacity:1}
+.cta-call:hover .eq b,.cta-call:focus-visible .eq b,.cta-call.pressed .eq b{animation:meter .7s ease-in-out infinite alternate}
+@keyframes meter{from{transform:scaleY(.12)}to{transform:scaleY(.95)}}
+@media(prefers-reduced-motion:reduce){.eq b{animation:none!important;transform:scaleY(.4)}}

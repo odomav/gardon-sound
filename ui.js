@@ -63,7 +63,7 @@
 // cards rise into place as you reach them
 (() => {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
-  const cards = [...document.querySelectorAll('main > section, .foot')]
+  const cards = [...document.querySelectorAll('main > section')]
     .filter((el) => el.getBoundingClientRect().top > innerHeight * .92);
   const seen = new IntersectionObserver((entries) => {
     let n = 0;
@@ -108,3 +108,11 @@
   }, { passive: true });
   ['pointerup', 'pointercancel', 'scroll'].forEach((t) => addEventListener(t, release, { passive: true }));
 })();
+// the call button plays a little level meter inside itself on hover
+document.querySelectorAll('.cta-call').forEach((btn) => {
+  const meter = document.createElement('i');
+  meter.className = 'eq';
+  meter.setAttribute('aria-hidden', 'true');
+  meter.innerHTML = Array.from({ length: 22 }, (_, n) => `<b style="animation-delay:-${((n * 37) % 90) / 100}s;animation-duration:${.55 + ((n * 7) % 5) / 10}s"></b>`).join('');
+  btn.appendChild(meter);
+});
