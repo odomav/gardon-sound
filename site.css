@@ -356,3 +356,13 @@ main>section.stage::before{background:linear-gradient(transparent 62%,var(--shad
 
 canvas.mask{width:100%;display:block}
 @media(min-width:641px){canvas.mask-b{display:none}}
+
+/* one still background behind the whole site, scrolling with the page */
+html{--mask:14px}
+body{background-color:#070606;background-image:url(/assets/waves.svg);background-size:1200px 640px;background-repeat:repeat}
+/* the nav is a card like the others, not a floating bar */
+.top{position:relative;top:auto;margin-top:14px;border-radius:26px;box-shadow:none;background:linear-gradient(160deg,var(--top-a),var(--top-b) 80%)}
+.mask{display:none}
+@media(max-width:640px){.top{top:auto;margin-top:8px;border-radius:22px}}
+:root{--top-a:rgba(19,17,16,.82);--top-b:rgba(19,17,16,.82)}
+@media(max-width:640px){.tabbar{background:#131110!important}}
