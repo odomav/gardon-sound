@@ -476,26 +476,33 @@ html.boot.ready body>header,html.boot.ready body>main,html.boot.ready body>foote
 @media(prefers-reduced-motion:reduce){html.boot.ready body>*{animation:none!important}}
 
 /* drawings on the service cards: line art that draws in, then plays a few times */
-#design .art{display:block;width:100%;max-width:300px;height:auto;margin:0 0 16px;overflow:visible;fill:none;stroke:var(--amber);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.art .thin{stroke-width:1;opacity:.7}.art .wv{stroke-width:2;opacity:.75}.art .hot{stroke:#f4e2b8}.art .fill{fill:#f4e2b8;stroke:none}
-.art .track-l{opacity:.3}.art .cap{fill:#161311}.art .hot-cap{fill:var(--amber)}.art .seat{opacity:.45}.art .ray{stroke-dasharray:3 6;opacity:.55}.art .rf{opacity:.45}
-.art .sel{fill:rgba(201,171,114,.14);stroke:none}.art .playhead{transform:translateX(92px)}
+#design .art{display:block;width:100%;height:auto;aspect-ratio:12/5;margin:0 0 18px;padding:12px;box-sizing:border-box;border:1px solid var(--line);border-radius:12px;background:#090807;fill:none;stroke:var(--amber);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+#design .rows article:nth-child(n+4) .art{aspect-ratio:24/5}
+@media(max-width:760px){#design .rows article:nth-child(n+4) .art{aspect-ratio:12/5;padding:8px}}
+.art .thin{stroke-width:1;opacity:.7}.art .wv{stroke-width:2;opacity:.7}.art .hot{stroke:#f4e2b8}.art .fill{fill:#f4e2b8;stroke:none}
+.art .rule,.art .tick{opacity:.22;stroke-width:1}.art .slot{opacity:.3;stroke-width:2.5}.art .cap{fill:#161311}.art .master{fill:var(--amber)}
+.art .meter{stroke-width:3;stroke-dasharray:2 3;stroke-linecap:butt;opacity:.55}
+.art .box{fill:#161311}.art .ray{stroke-width:1;stroke-dasharray:3 5;opacity:.6}.art .delay{stroke:#f4e2b8}.art .seat{opacity:.65}.art .rf{opacity:.45}
+.art .led{stroke-width:1;opacity:.5}.art .sel{fill:rgba(201,171,114,.13);stroke:none}.art .hotwave{stroke:#f4e2b8}.art .playhead{transform:translateX(152px)}
 .art.wait .d{stroke-dasharray:1;stroke-dashoffset:1}
 .art.play .d{stroke-dasharray:1;animation:art-draw 1.1s ease-out both}
-.art.play .playhead{animation:art-head 3.2s linear .5s 2 both}
+.art.play .playhead{animation:art-head 3s cubic-bezier(.4,0,.3,1) .4s both}
 .art.play .rf{animation:art-rf 1.5s ease-out calc(var(--n)*.22s + .6s) 4 both}
+.art.play .led{animation:art-led .5s ease calc(var(--n)*.09s + .9s) 7 alternate}
 .art.play .cap{animation:art-ride 2.2s ease-in-out calc(var(--n)*.12s + .4s) 3}
-.art.play .ray{animation:art-flow .7s linear calc(var(--n)*.1s) 9}
-.art.play .seat{animation:art-seat .5s ease-out calc(var(--n)*.1s + .9s) 1 forwards,art-seat-rest .8s ease 2.6s forwards}
-.art.play .cut{animation:art-cut 1.5s cubic-bezier(.5,0,.2,1) 1s 2 alternate}
+.art.play .meter{animation:art-meter .45s ease-in-out calc(var(--n)*.07s + .4s) 12 alternate}
+.art.play .ray{animation:art-flow .8s linear calc(var(--n)*.1s) 7}
+.art.play .seat{animation:art-seat .6s ease calc(var(--n)*.12s + .9s) 2 alternate}
+.art.play .cut{animation:art-cut 1.4s cubic-bezier(.5,0,.2,1) 1.1s 2 alternate}
 @keyframes art-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-@keyframes art-head{from{transform:translateX(0)}to{transform:translateX(222px)}}
-@keyframes art-rf{0%{opacity:0;transform:translateX(-10px)}35%{opacity:1}100%{opacity:.25;transform:translateX(6px)}}
+@keyframes art-head{from{transform:translateX(8px)}to{transform:translateX(152px)}}
+@keyframes art-rf{0%{opacity:0;transform:translateX(-8px)}35%{opacity:1}100%{opacity:.3;transform:translateX(4px)}}
+@keyframes art-led{to{opacity:1;fill:var(--amber)}}
 @keyframes art-ride{50%{transform:translateY(var(--a))}}
-@keyframes art-flow{to{stroke-dashoffset:-18}}
-@keyframes art-seat{to{opacity:1;fill:var(--amber)}}
-@keyframes art-seat-rest{from{opacity:1;fill:var(--amber)}to{opacity:.75;fill:rgba(201,171,114,.4)}}
-@keyframes art-cut{to{transform:translateY(-10px);opacity:.15}}
+@keyframes art-meter{to{stroke-dashoffset:14;opacity:.9}}
+@keyframes art-flow{to{stroke-dashoffset:-16}}
+@keyframes art-seat{to{opacity:1;stroke:#f4e2b8}}
+@keyframes art-cut{to{transform:translateY(-8px);opacity:.2}}
 /* pieces arrive one after another as you reach them */
 .cue-in{opacity:0;translate:0 26px;scale:.97}
 .cue-in.on{opacity:1;translate:0 0;scale:1;transition:opacity .5s ease-out var(--d),translate .7s cubic-bezier(.2,.8,.2,1) var(--d),scale .7s cubic-bezier(.2,.8,.2,1) var(--d)}
