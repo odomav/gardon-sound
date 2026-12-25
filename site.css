@@ -267,3 +267,12 @@ main>section.stage{grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp
 .house{max-width:none;justify-self:stretch}
 @media(max-width:900px){.stage .house,.stage .board{max-width:640px;width:100%;margin-inline:auto}}
 @media(max-width:640px){.stage .house{width:auto;align-self:stretch}}
+
+/* sound design, on the home page */
+#design>h2,#design>p{text-align:center;margin-inline:auto;max-width:640px}
+#design .rows{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin:26px 0 0;padding:0;background:none}
+#design .rows article{grid-column:span 2;margin:0}
+#design .rows article:nth-child(n+4){grid-column:span 3}
+#design .rows h3{font-size:1.15rem;margin:0 0 8px}#design .rows p{margin:0;color:var(--soft);font-size:15px}
+.qa{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px;align-items:start}.qa .faq{margin:0}
+@media(max-width:760px){#design .rows{grid-template-columns:1fr}#design .rows article,#design .rows article:nth-child(n+4){grid-column:auto}.qa{grid-template-columns:1fr}}
