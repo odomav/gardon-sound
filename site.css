@@ -276,3 +276,19 @@ main>section.stage{grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp
 #design .rows h3{font-size:1.15rem;margin:0 0 8px}#design .rows p{margin:0;color:var(--soft);font-size:15px}
 .qa{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px;align-items:start}.qa .faq{margin:0}
 @media(max-width:760px){#design .rows{grid-template-columns:1fr}#design .rows article,#design .rows article:nth-child(n+4){grid-column:auto}.qa{grid-template-columns:1fr}}
+
+.top .btn.call{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;font-weight:700}
+.call svg{width:16px;height:16px;flex:none;fill:currentColor}
+@media(max-width:640px){.top .btn.call{display:inline-flex;padding:9px 12px;font-size:13.5px}.top{padding-left:12px}.top .logo{min-width:0}}
+
+/* a real room behind the hall model, and flatter, quieter surfaces */
+:root{--surface:#131110;--line:rgba(236,228,212,.13)}
+main>section.stage{background:linear-gradient(90deg,rgba(10,8,7,.86) 0%,rgba(10,8,7,.6) 45%,rgba(10,8,7,.36) 100%),url(/assets/auditorium-hero.jpg) center/cover}
+.stage .plan{background:rgba(9,8,7,.84);border-color:rgba(255,255,255,.16)}
+.stage .board{background:rgba(12,10,8,.9)}
+.stage h1{text-wrap:balance}
+.stage h1 small,.page-head h1 small{color:#e7d7b4}
+.stage .lead,.house figcaption{color:#e9e3d6}
+.house figcaption{text-shadow:0 1px 6px #000}
+@media(max-width:900px){main>section.stage{background:linear-gradient(rgba(10,8,7,.78),rgba(10,8,7,.82)),url(/assets/auditorium-hero.jpg) center top/cover}}
+@media(max-width:380px){.logo img:last-child{width:96px}.logo img:first-child{width:30px;height:30px}.top .btn.call{padding:8px 9px;font-size:12.5px;gap:6px}}
