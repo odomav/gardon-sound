@@ -399,3 +399,8 @@ body::after{height:42px;z-index:29}
 body::after{height:calc(var(--nav-end,74px) + 60px);opacity:var(--fade,0);-webkit-mask-image:linear-gradient(#000 calc(100% - 44px),transparent);mask-image:linear-gradient(#000 calc(100% - 44px),transparent)}
 html{--mask:136px}
 @media(max-width:640px){body::after{height:calc(var(--nav-end,62px) + 50px);-webkit-mask-image:linear-gradient(#000 calc(100% - 36px),transparent);mask-image:linear-gradient(#000 calc(100% - 36px),transparent)}html{--mask:116px}}
+/* meter: a touch thicker, with breathing room under the buttons */
+.top{padding-bottom:19px}
+.progress{height:3.5px;bottom:6px}
+html{--mask:144px}
+@media(max-width:640px){.top{padding-bottom:16px}.progress{height:3px;bottom:5px}html{--mask:124px}}
