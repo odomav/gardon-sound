@@ -31,7 +31,7 @@
           const a = a0 + pad + k * 12.4 / r;
           const [x, y] = at(r, a);
           if (tier.from < 300 && i === 2 && r > 395 && r < 452 && Math.abs(a) < .085) continue; // mix position
-          seats.push({ x, y });
+          seats.push({ x, y, r, a, t: tiers.indexOf(tier) });
         }
       }
     }
@@ -82,119 +82,207 @@
     cue.end = Math.max(...cue.list.map((c) => c.delay + c.s.reach / SPEED)) + cue.waves * .3 + 2;
   });
 
-  let next = 0, live = null, start = 0, frame = 0, scale = 1, sound = true, audio;
-  const px = (n) => Math.max(n, 9.5 / scale);
+  let next = 0, live = null, start = 0, frame = 0, sound = true, audio;
 
   function label(text, x, y, color = '#b9b1a1', size = 15, align = 'center') {
     g.font = `600 ${px(size)}px ${FONT}`; g.textAlign = align; g.textBaseline = 'middle';
     g.fillStyle = color; g.fillText(text, x, y);
   }
 
-  function room() {
-    g.strokeStyle = 'rgba(201,171,114,.07)'; g.lineWidth = 1 / scale;
-    for (let x = 0; x <= W; x += 50) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, H); g.stroke(); }
-    for (let y = 0; y <= H; y += 50) { g.beginPath(); g.moveTo(0, y); g.lineTo(W, y); g.stroke(); }
-    g.setLineDash([9, 6, 2, 6]); g.strokeStyle = 'rgba(201,171,114,.22)';
-    g.beginPath(); g.moveTo(CX, 8); g.lineTo(CX, H - 8); g.stroke(); g.setLineDash([]);
-    // walls
-    g.strokeStyle = 'rgba(226,208,170,.6)'; g.lineWidth = 2.4;
-    g.beginPath(); g.moveTo(250, 8); g.lineTo(250, 142); g.lineTo(212, 190); g.lineTo(18, 560);
-    g.lineTo(...at(848, -.6));
-    g.arc(CX, CY, 852, down + .59, down - .59, true);
-    g.lineTo(982, 560); g.lineTo(788, 190); g.lineTo(750, 142); g.lineTo(750, 8); g.stroke();
-    // stage, apron and nested proscenium arches
-    g.fillStyle = '#1b1712';
-    g.beginPath(); g.moveTo(262, 8); g.lineTo(738, 8); g.lineTo(738, 140); g.quadraticCurveTo(500, 196, 262, 140); g.fill();
-    [236, 206, 176, 146].forEach((r, i) => {
-      g.strokeStyle = `rgba(201,171,114,${.5 - i * .1})`; g.lineWidth = 2;
-      g.beginPath(); g.ellipse(CX, 136, r, r * .5, 0, Math.PI, 0); g.stroke();
-    });
-    label('Stage', 500, 108, '#efe8da', 22);
-    label('Stage right', 330, 34, '#8f887a', 13); label('Stage left', 670, 34, '#8f887a', 13);
-    // balcony fronts
-    g.strokeStyle = 'rgba(226,208,170,.45)'; g.lineWidth = 2;
-    tiers.slice(1).forEach((t) => { g.beginPath(); g.arc(CX, CY, t.from - 13, down + t.max + .03, down - t.max - .03, true); g.stroke(); });
-    // mix position
-    const [mx, my] = at(424, 0);
-    g.strokeStyle = '#e0be78'; g.lineWidth = 1.6; g.strokeRect(mx - 34, my - 24, 68, 46);
-    g.fillStyle = '#e0be78'; g.fillRect(mx - 24, my - 6, 48, 10);
-    label('FOH mix', mx, my + 13, '#e0be78', 13);
-  }
+  // ---- 3D model ----
+  // X runs across the house, Y runs from the stage to the back wall, Z is height.
+  const PITCH = 1.02, YAW = -.17, DIST = 2600;
+  const rake = [[190, 488, 0, 30], [505, 598, 78, 100], [617, 710, 130, 156], [729, 848, 186, 218]];
+  const floor = (r) => {
+    const t = rake.find((q) => r <= q[1]) || rake[3];
+    return t[2] + (t[3] - t[2]) * Math.max(0, Math.min(1, (r - t[0]) / (t[1] - t[0])));
+  };
+  const plan = (px, py, z) => [px - 500, py - 150, z];
+  const polar = (r, a, z = floor(r)) => { const [x, y] = at(r, a); return plan(x, y, z); };
+  const height = (sp) => ({ L: 168, C: 196, R: 168, front: 20, sub: 12 }[sp.group] ?? floor(Math.hypot(sp.x - CX, sp.y - CY)) + (sp.group === 'side' ? 70 : sp.group === 'rear' ? 42 : 62));
 
-  function names() {
-    [[491, -.69], [491, -.34], [603, -.25], [715, -.23]].forEach(([r, a], i) => {
-      const [x, y] = at(r, a);
-      g.save(); g.translate(x, y); g.rotate(-a); label(tiers[i].name, 0, 0, '#d8cfbc', 14); g.restore();
-    });
-  }
-
-  function cabinet(s, on) {
-    g.save(); g.translate(s.x, s.y); g.rotate(s.face - down);
-    const w = s.group === 'sub' ? 26 : 'LCR'.includes(s.group) ? 24 : 17, h = s.group === 'sub' ? 18 : 'LCR'.includes(s.group) ? 15 : 11;
-    g.fillStyle = on ? `rgb(${live.color})` : '#0d0b09';
-    g.strokeStyle = on ? '#fff' : '#e0be78'; g.lineWidth = 1.6;
+  let view = { s: 1, x: 0, y: 0 }, cssW = 0, cssH = 0, dpr = 1;
+  const raw = ([X, Y, Z]) => {
+    const dy0 = Y - 330, dz = Z - 60;
+    const rx = X * Math.cos(YAW) - dy0 * Math.sin(YAW), ry = X * Math.sin(YAW) + dy0 * Math.cos(YAW);
+    const up = dz * Math.cos(PITCH) - ry * Math.sin(PITCH), near = ry * Math.cos(PITCH) + dz * Math.sin(PITCH);
+    const k = DIST / (DIST - near);
+    return [rx * k, -up * k];
+  };
+  const pr = (v) => { const [x, y] = raw(v); return [x * view.s + view.x, y * view.s + view.y]; };
+  const path = (points, close = true) => {
     g.beginPath();
-    if (s.group === 'sub') g.rect(-w / 2, -h / 2, w, h);
-    else { g.moveTo(-w * .34, -h / 2); g.lineTo(w * .34, -h / 2); g.lineTo(w / 2, h / 2); g.lineTo(-w / 2, h / 2); g.closePath(); }
-    g.fill(); g.stroke(); g.restore();
+    points.forEach((v, i) => { const [x, y] = pr(v); i ? g.lineTo(x, y) : g.moveTo(x, y); });
+    if (close) g.closePath();
+  };
+  const shape = (points, fill, stroke, width = 1) => {
+    path(points);
+    if (fill) { g.fillStyle = fill; g.fill(); }
+    if (stroke) { g.strokeStyle = stroke; g.lineWidth = width; g.stroke(); }
+  };
+  const line = (a, b, stroke, width = 1) => { path([a, b], false); g.strokeStyle = stroke; g.lineWidth = width; g.stroke(); };
+  const arc = (r, a0, a1, z, n = 36) => Array.from({ length: n + 1 }, (_, i) => polar(r, a0 + (a1 - a0) * i / n, z === undefined ? floor(r) : z));
+
+  const EDGE = 'rgba(214,200,170,.5)', FAINT = 'rgba(214,200,170,.2)', GOLD = '#e0be78';
+
+  // A box turned to face a plan direction, drawn with three shades.
+  function box(cx, cy, z, w, d, h, turn, lit) {
+    const c = Math.cos(turn), s = Math.sin(turn);
+    const q = (u, v, zz) => [cx + u * c - v * s, cy + u * s + v * c, zz];
+    const corners = [[-w / 2, -d / 2], [w / 2, -d / 2], [w / 2, d / 2], [-w / 2, d / 2]];
+    const tint = lit ? `rgb(${live.color})` : null;
+    const sides = [0, 1, 2, 3].map((i) => {
+      const a = corners[i], b = corners[(i + 1) % 4];
+      return { pts: [q(...a, z), q(...b, z), q(...b, z + h), q(...a, z + h)], depth: pr(q((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, z))[1], i };
+    }).sort((m, n) => m.depth - n.depth);
+    sides.slice(2).forEach((f) => shape(f.pts, tint || (f.i % 2 ? '#241f19' : '#342c21'), lit ? '#fff' : GOLD, .8));
+    shape(corners.map((k) => q(...k, z + h)), tint || '#4a3f2d', lit ? '#fff' : GOLD, .8);
   }
 
-  function tags() {
-    const ms = (s) => Math.round(Math.hypot(s.x - 500, s.y - 156) * .17 * .885);
-    const put2 = (text, x, y, align = 'center') => label(text, x, y, '#e0be78', 13, align);
-    put2('L', 272, 160, 'right'); put2('C', 500, 137); put2('R', 728, 160, 'left');
-    put2('Subs', 612, 193); put2('Front fills', 340, 196, 'right');
-    put2('Side fills', 178, 340); put2('Side fills', 822, 340);
-    put2(`${scale < .5 ? 'Delay' : 'Under-balcony delay'} ${ms(src('under'))} ms`, 500, 537);
-    put2(`Delay 1, ${ms(src('delay1'))} ms`, 500, 626);
-    put2(`Delay 2, ${ms(src('delay2'))} ms`, 500, 738);
-    put2('Rear surrounds', 500, 864);
+  function ground() {
+    for (let x = -550; x <= 550; x += 110) line([x, -170, -2], [x, 770, -2], 'rgba(201,171,114,.07)');
+    for (let y = -170; y <= 770; y += 94) line([-550, y, -2], [550, y, -2], 'rgba(201,171,114,.07)');
+    g.setLineDash([10, 5, 2, 5]); line([0, -170, 0], [0, 770, 0], 'rgba(224,190,120,.3)'); g.setLineDash([]);
+  }
+
+  function stage() {
+    const front = Array.from({ length: 25 }, (_, i) => { const u = i / 24; return [-238 + 476 * u, -4 + Math.sin(u * Math.PI) * 30]; });
+    const top = [[-238, -150, 30], ...front.map(([x, y]) => [x, y, 30]), [238, -150, 30]];
+    for (let i = 0; i < 24; i++) shape([[...front[i], 0], [...front[i + 1], 0], [...front[i + 1], 30], [...front[i], 30]], '#17130e');
+    path(front.map(([x, y]) => [x, y, 0]), false); g.strokeStyle = EDGE; g.lineWidth = 1; g.stroke();
+    shape(top, '#221d16', EDGE);
+    [-119, 0, 119].forEach((x) => line([x, -150, 30], [x, -12, 30], FAINT));
+    [-105, -60].forEach((y) => line([-238, y, 30], [238, y, 30], FAINT));
+    // proscenium: two towers and a header beam
+    [-258, 258].forEach((x) => box(x, -8, 0, 22, 22, 214, 0));
+    shape([[-269, 3, 192], [269, 3, 192], [269, 3, 214], [-269, 3, 214]], 'rgba(52,44,33,.55)', GOLD, .8);
+    shape([[-269, -19, 214], [269, -19, 214], [269, 3, 214], [-269, 3, 214]], 'rgba(74,63,45,.55)', GOLD, .8);
+  }
+
+  function deck(i) {
+    const t = tiers[i], r0 = rake[i][0], r1 = rake[i][1], edge = t.max + .035;
+    const near = arc(r0, -edge, edge), far = arc(r1, edge, -edge);
+    if (i) {
+      const under = arc(r0, -edge, edge, floor(r0) - 24);
+      shape([...near, ...under.slice().reverse()], '#2a241b', EDGE, .8);
+      [-edge, -.4, -.135, .135, .4, edge].forEach((a) => line(polar(r0, a, floor(r0) - 24), polar(r0, a, 0), 'rgba(214,200,170,.13)'));
+    }
+    shape([...near, ...far], i ? 'rgba(17,15,11,.96)' : '#100e0a', EDGE, .9);
+    const mine = seats.map((p, n) => n).filter((n) => seats[n].t === i);
+    const tile = (n) => {
+      const { r, a } = seats[n], da = 3.7 / r;
+      [[r - 3.6, a - da], [r - 3.6, a + da], [r + 3.6, a + da], [r + 3.6, a - da]].forEach(([rr, aa], k) => { const [x, y] = pr(polar(rr, aa, floor(rr) + 3)); k ? g.lineTo(x, y) : g.moveTo(x, y); });
+      g.closePath();
+    };
+    g.beginPath(); mine.forEach(tile); g.fillStyle = '#5a5140'; g.fill();
+    if (!live) return;
+    const t0 = (performance.now() - start) / 1000, moving = !still.matches, bins = [[], [], [], [], [], []];
+    mine.forEach((n) => {
+      if (live.hit[n] === Infinity) return;
+      let lit = .9 * live.gain;
+      if (moving) { const age = t0 - live.hit[n]; if (age <= 0) return; lit = (.34 + .66 * Math.exp(-age * 1.3)) * Math.min(1, age * 9) * live.gain; }
+      bins[Math.min(5, Math.floor(lit * 6))].push(n);
+    });
+    bins.forEach((list, b) => { if (!list.length) return; g.beginPath(); list.forEach(tile); g.fillStyle = `rgba(${live.color},${(b + 1) / 6})`; g.fill(); });
+  }
+
+  function waves(t) {
+    live.list.forEach(({ s, delay }) => {
+      const radius = (t - delay) * SPEED;
+      if (radius <= 14 || radius > s.reach) return;
+      g.beginPath(); let pen = false;
+      for (let k = 0; k <= 30; k++) {
+        const a = s.face - s.spread + s.spread * 2 * k / 30, x = s.x + Math.cos(a) * radius, y = s.y + Math.sin(a) * radius;
+        const r = Math.hypot(x - CX, y - CY), th = Math.atan2(x - CX, y - CY);
+        if (r < 170 || r > 850 || Math.abs(th) > .82) { pen = false; continue; }
+        const [px, py] = pr(plan(x, y, floor(r) + 9));
+        pen ? g.lineTo(px, py) : g.moveTo(px, py); pen = true;
+      }
+      g.strokeStyle = `rgba(${live.color},${.85 * (1 - radius / s.reach)})`; g.lineWidth = 1.8; g.stroke();
+    });
+  }
+
+  function cabinet(sp, t, moving) {
+    const hit = live && live.list.find((c) => c.s === sp);
+    const on = Boolean(hit) && (!moving || (t > hit.delay && t < hit.delay + 1.2));
+    const [x, y] = plan(sp.x, sp.y, 0), z = height(sp), turn = sp.face - down;
+    if (sp.group === 'L' || sp.group === 'R' || sp.group === 'C') {
+      const n = sp.group === 'C' ? 3 : 6;
+      line([x, y, z + 11], [x, y, 236], 'rgba(214,200,170,.45)');
+      for (let k = n - 1; k >= 0; k--) box(x, y + (n - 1 - k) * 1.6, z - (n - 1 - k) * 13 + 0, 26, 14, 11, turn, on);
+      return;
+    }
+    if (sp.group === 'sub') return box(x, y + 8, 0, 34, 24, 20, turn, on);
+    if (sp.group !== 'front') line([x, y, floor(Math.hypot(sp.x - CX, sp.y - CY))], [x, y, z], 'rgba(214,200,170,.35)');
+    box(x, y, z, 17, 11, sp.group === 'front' ? 8 : 12, turn, on);
+  }
+
+  function mix() {
+    const r = 424, z = floor(r);
+    const [x, y] = polar(r, 0);
+    box(x, y, z, 74, 44, 6, 0);
+    box(x, y - 8, z + 6, 54, 16, 11, 0);
+  }
+
+  function text(str, x, y, color, align, weight = 600, size = 12) {
+    g.font = `${weight} ${size}px ${FONT}`; g.textAlign = align; g.textBaseline = 'middle';
+    g.lineJoin = 'round'; g.lineWidth = 4; g.strokeStyle = 'rgba(11,10,8,.92)'; g.strokeText(str, x, y);
+    g.fillStyle = color; g.fillText(str, x, y);
+  }
+
+  // Callouts sit in two tidy columns with leader lines, as on a drawing sheet.
+  function callouts() {
+    const small = cssW < 540;
+    const ms = (key) => Math.round(Math.hypot(src(key).x - 500, src(key).y - 156) * .1505);
+    const L = src('L'), R = src('R');
+    const left = [['Line array', plan(L.x, L.y, 150)], ['Side fills', plan(...at(300, -.87), floor(300) + 76)], ['1st mezzanine', polar(552, -.66)], ['2nd mezzanine', polar(662, -.6)], ['3rd mezzanine', polar(790, -.52)]];
+    const right = [['Subs', plan(612, 180, 18)], ['FOH mix', polar(424, .05, floor(424) + 16)], [`Delays, ${ms('delay1')} ms`, polar(608, .48, floor(608) + 68)], [`Delays, ${ms('delay2')} ms`, polar(720, .42, floor(720) + 68)], ['Rear surrounds', polar(838, .45, floor(838) + 48)]];
+    [[small ? [left[0]] : left, -1], [small ? [right[1]] : right, 1]].forEach(([list, side]) => {
+      let last = -99;
+      list.map(([name, v]) => ({ name, p: pr(v) })).sort((a, b) => a.p[1] - b.p[1]).forEach(({ name, p }) => {
+        const y = Math.max(p[1], last + 20); last = y;
+        g.font = `600 ${small ? 10.5 : 12}px ${FONT}`;
+        const w = g.measureText(name).width, x = side < 0 ? 10 : cssW - 10, end = side < 0 ? x + w + 7 : x - w - 7;
+        g.strokeStyle = 'rgba(224,190,120,.55)'; g.lineWidth = 1;
+        g.beginPath(); g.moveTo(end, y); g.lineTo(end - side * 10, y); g.lineTo(p[0], p[1]); g.stroke();
+        g.fillStyle = GOLD; g.beginPath(); g.arc(p[0], p[1], 2.2, 0, 7); g.fill();
+        text(name, x, y, '#eee6d4', side < 0 ? 'left' : 'right', 600, small ? 10.5 : 12);
+      });
+    });
+    const [sx, sy] = pr([0, -62, 32]);
+    text('Stage', sx, sy, '#f4efe5', 'center', 700, small ? 12 : 15);
   }
 
   function draw(now) {
     const t = live ? (now - start) / 1000 : 99;
-    const moving = live && !still.matches;
-    g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, canvas.width, canvas.height);
-    const k = canvas.width / W; g.setTransform(k, 0, 0, k, 0, 0);
-    room();
-    if (moving) {
-      live.list.forEach(({ s, delay }) => {
-        for (let w = 0; w < live.waves; w++) {
-          const radius = (t - delay - w * .3) * SPEED;
-          if (radius <= 6 || radius > s.reach) continue;
-          const fade = 1 - radius / s.reach;
-          g.fillStyle = `rgba(${live.color},${.07 * fade})`;
-          g.beginPath(); g.moveTo(s.x, s.y); g.arc(s.x, s.y, radius, s.face - s.spread, s.face + s.spread); g.fill();
-          g.strokeStyle = `rgba(${live.color},${.75 * fade})`; g.lineWidth = 2.6;
-          g.beginPath(); g.arc(s.x, s.y, radius, s.face - s.spread, s.face + s.spread); g.stroke();
-        }
-      });
-    }
-    seats.forEach((p, i) => {
-      let lit = 0;
-      if (live && live.hit[i] !== Infinity) {
-        if (!moving) lit = .9 * live.gain;
-        else {
-          const age = t - live.hit[i];
-          if (age > 0) lit = (.3 + .7 * Math.exp(-age * 1.3)) * Math.min(1, age * 9) * live.gain;
-        }
-      }
-      g.fillStyle = '#4d4637'; g.fillRect(p.x - 3.9, p.y - 3.9, 7.8, 7.8);
-      if (lit) { g.fillStyle = `rgba(${live.color},${lit})`; g.fillRect(p.x - 4.4, p.y - 4.4, 8.8, 8.8); }
+    const moving = Boolean(live) && !still.matches;
+    g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, cssW, cssH);
+    ground(); stage();
+    speakers.filter((s) => 'LCR'.includes(s.group) && s.group.length === 1).forEach((s) => cabinet(s, t, moving));
+    speakers.filter((s) => s.group === 'sub' || s.group === 'front').forEach((s) => cabinet(s, t, moving));
+    tiers.forEach((tier, i) => {
+      deck(i);
+      if (i === 0) mix();
     });
-    speakers.forEach((s) => {
-      const hit = live && live.list.find((c) => c.s === s);
-      cabinet(s, Boolean(hit) && (!moving || (t > hit.delay && t < hit.delay + 1.2)));
-    });
-    names(); tags();
+    if (moving) waves(t);
+    speakers.filter((s) => ['side', 'under', 'delay1', 'delay2', 'rear'].includes(s.group)).sort((a, b) => a.y - b.y).forEach((s) => cabinet(s, t, moving));
+    callouts();
     frame = moving && t < live.end ? requestAnimationFrame(draw) : 0;
   }
 
+  // Fit the whole model to the canvas, leaving room for the label columns.
   function resize() {
-    const width = canvas.clientWidth;
-    const dpr = Math.min(devicePixelRatio || 1, 2);
-    canvas.width = Math.round(width * dpr); canvas.height = Math.round(width * H / W * dpr);
-    scale = width / W;
+    cssW = canvas.clientWidth;
+    dpr = Math.min(devicePixelRatio || 1, 2);
+    const hull = [[-269, -8, 232], [269, -8, 232], [-238, -150, 30], [238, -150, 30]];
+    rake.forEach(([r0, r1], i) => [-.82, -.4, 0, .4, .82].forEach((a) => { const q = Math.max(-tiers[i].max - .035, Math.min(tiers[i].max + .035, a)); hull.push(polar(r0, q), polar(r1, q, floor(r1) + 55)); }));
+    const xs = hull.map((v) => raw(v)[0]), ys = hull.map((v) => raw(v)[1]);
+    // Width sets the scale; the canvas is then only as tall as the model needs.
+    const side = cssW < 540 ? 6 : 58, top = cssW < 540 ? 10 : 22;
+    const s = (cssW - side * 2) / (Math.max(...xs) - Math.min(...xs));
+    cssH = Math.round((Math.max(...ys) - Math.min(...ys)) * s + top * 2);
+    canvas.width = Math.round(cssW * dpr); canvas.height = Math.round(cssH * dpr);
+    view = { s, x: cssW / 2 - (Math.max(...xs) + Math.min(...xs)) / 2 * s, y: cssH / 2 - (Math.max(...ys) + Math.min(...ys)) / 2 * s };
     draw(performance.now());
   }
 
