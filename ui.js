@@ -147,3 +147,33 @@ document.querySelectorAll('.cta-call').forEach((btn) => {
     Promise.race([Promise.all(first), new Promise((r) => setTimeout(r, 1300))]).then(go);
   });
 })();
+
+// inside each card the pieces follow one another, and the service drawings play when seen
+(() => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+  const below = (el) => el.getBoundingClientRect().top > innerHeight * .92;
+  const watch = (els, fn, options) => {
+    const seen = new IntersectionObserver((entries) => {
+      let n = 0;
+      entries.forEach((e) => {
+        if (!e.isIntersecting && e.boundingClientRect.top > 0) return;
+        seen.unobserve(e.target);
+        fn(e.target, Math.min(n++, 5));
+      });
+    }, options);
+    els.forEach((el) => seen.observe(el));
+  };
+  const parts = [...document.querySelectorAll('main > section > h2, main > section > p, .run li, .rows article, .qa .faq, .duo article, .curtain .btn')].filter(below);
+  parts.forEach((el) => el.classList.add('cue-in'));
+  watch(parts, (el, n) => {
+    el.style.setProperty('--d', `${n * 90}ms`);
+    el.classList.add('on');
+    // hand the element back to its own styles (hover, press) once it has landed
+    setTimeout(() => el.classList.remove('cue-in', 'on'), 1500 + n * 90);
+  }, { rootMargin: '0px 0px -24px 0px' });
+  const art = [...document.querySelectorAll('.art')];
+  art.forEach((el) => el.classList.add('wait'));
+  const play = (el) => { el.classList.remove('play', 'wait'); el.getBoundingClientRect(); el.classList.add('play'); };
+  watch(art, (el, n) => setTimeout(() => play(el), n * 160), { threshold: .6 });
+  art.forEach((el) => el.closest('article').addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse' && el.classList.contains('play')) play(el); }));
+})();
