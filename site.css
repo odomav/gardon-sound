@@ -1,15 +1,15 @@
-@font-face{font-family:"Figtree";src:url(/fonts/figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
+@font-face{font-family:"Archivo";src:url(/fonts/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
 :root{--cyc:#11100e;--deep:#070707;--lift:#1a1815;--paper:#ece7de;--soft:#9d988f;--amber:#c9ab72;--go:#86b893;--standby:#b4685c;--rule:rgba(236,231,222,.11);--pad:max(clamp(24px,7vw,96px),calc(50vw - 540px));color-scheme:dark}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--deep);color:var(--paper);font:400 17px/1.65 "Figtree",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--deep);color:var(--paper);font:400 17px/1.65 "Archivo",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 img{max-width:100%;height:auto;display:block}
 a{color:inherit;text-underline-offset:4px}
 :focus-visible{outline:3px solid var(--amber);outline-offset:3px}
 [hidden]{display:none!important}
 .skip{position:absolute;left:12px;top:-80px;background:var(--paper);color:var(--deep);padding:10px 14px;z-index:20}
 .skip:focus{top:12px}
-h1,h2,h3{font-family:"Figtree",system-ui,sans-serif;line-height:.98;margin:0 0 .35em;text-wrap:balance}
+h1,h2,h3{font-family:"Archivo",system-ui,sans-serif;line-height:.98;margin:0 0 .35em;text-wrap:balance}
 h1{font-size:clamp(3.6rem,8.6vw,8rem);font-weight:800}
 h2{font-size:clamp(2.6rem,5.4vw,4.8rem);font-weight:750}
 h3{font-size:clamp(1.7rem,2.4vw,2.2rem);font-weight:700;line-height:1.05}
@@ -27,7 +27,7 @@ p{margin:0 0 1em;max-width:62ch;text-wrap:pretty}
 section{padding:clamp(64px,9vw,130px) var(--pad)}
 /* console hero */
 .stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,64px);padding-top:clamp(36px,5vw,72px);padding-bottom:clamp(48px,6vw,88px);background:radial-gradient(120% 80% at 70% 0%,#17140f 0%,var(--cyc) 45%,var(--deep) 100%);align-items:center}
-.stage h1 small,.page-head h1 small{display:block;font:600 1.05rem/1.4 "Figtree",sans-serif;color:var(--amber);margin-bottom:18px}
+.stage h1 small,.page-head h1 small{display:block;font:600 1.05rem/1.4 "Archivo",sans-serif;color:var(--amber);margin-bottom:18px}
 .stage h1 span{display:block}
 .stage .lead{font-size:1.2rem;color:var(--soft);max-width:44ch}
 .board{margin-top:34px;border:1px solid var(--rule);border-radius:14px;background:#0c0c0b;overflow:hidden}
@@ -37,12 +37,9 @@ section{padding:clamp(64px,9vw,130px) var(--pad)}
 .cues li[aria-current]{color:var(--paper);background:var(--lift);border-left-color:var(--standby)}
 .cues li.fired{border-left-color:var(--go);color:var(--paper)}
 .desk{display:flex;gap:12px;align-items:stretch;padding:14px;border-top:1px solid var(--rule)}
-.go{flex:1;font:800 2.4rem/1 "Figtree",system-ui,sans-serif;background:var(--go);color:#0b160e;border:0;border-radius:8px;padding:14px;cursor:pointer;box-shadow:0 5px 0 #4f7a5b}
+.go{flex:1;font:800 2.4rem/1 "Archivo",system-ui,sans-serif;background:var(--go);color:#0b160e;border:0;border-radius:8px;padding:14px;cursor:pointer;box-shadow:0 5px 0 #4f7a5b}
 .go:active{transform:translateY(4px);box-shadow:0 1px 0 #4f7a5b}
-.mute{background:none;border:1px solid var(--rule);color:var(--paper);border-radius:8px;padding:0 16px;font:600 14px "Figtree",sans-serif;cursor:pointer}
-.house{margin:0}
-.house canvas{display:block;width:100%;aspect-ratio:1/1}
-.house figcaption{text-align:center;color:var(--soft);font-size:15px;min-height:3.3em;margin-top:8px}
+.mute{background:none;border:1px solid var(--rule);color:var(--paper);border-radius:8px;padding:0 16px;font:600 14px "Archivo",sans-serif;cursor:pointer}
 /* what we do */
 .run{list-style:none;margin:48px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:3px solid var(--amber)}
 .run li{padding:22px 22px 0 0}
@@ -53,7 +50,7 @@ section{padding:clamp(64px,9vw,130px) var(--pad)}
 .hide p{font-size:1.2rem;margin:0}
 .posters{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2.4vw,32px)}
 .posters img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:6px}
-.posters strong{display:block;font:700 1.45rem/1.1 "Figtree",system-ui,sans-serif;margin-top:12px}
+.posters strong{display:block;font:700 1.45rem/1.1 "Archivo",system-ui,sans-serif;margin-top:12px}
 .posters span{color:var(--soft);font-size:15px}
 .duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,64px);margin-top:40px}
 .duo img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:10px;margin-bottom:22px}
@@ -81,7 +78,7 @@ section{padding:clamp(64px,9vw,130px) var(--pad)}
 :root{--booking-accent:#c9ab72;--booking-accent-light:#dcc18c;--booking-bg:#070707;--booking-panel:#14130f;--booking-panel-deep:#100f0d;--booking-border:#34302a;--booking-text:#ece7de;--booking-muted:#9d988f;--gutter:var(--pad)}
 .consultation-page{padding-top:40px!important;background:var(--deep)!important}
 .consultation-intro,.consultation-card{background:var(--cyc)!important;border-radius:16px}
-.consultation-intro h1,.booking-head h2{font-family:"Figtree",system-ui,sans-serif!important;letter-spacing:0!important}
+.consultation-intro h1,.booking-head h2{font-family:"Archivo",system-ui,sans-serif!important;letter-spacing:0!important}
 .consultation-intro{min-height:0!important}
 .consultation-intro .eyebrow{display:none}
 @media(max-width:900px){.stage,.hide{grid-template-columns:1fr}.run{grid-template-columns:repeat(2,minmax(0,1fr))}.posters{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -102,8 +99,7 @@ section{padding-top:clamp(44px,5.5vw,76px);padding-bottom:clamp(44px,5.5vw,76px)
 .stage .lead,.page-head p{font-size:1.02rem}
 .page-head h1{font-size:clamp(2rem,3.4vw,2.8rem);max-width:20ch}
 .stage{background:radial-gradient(80% 70% at 75% 10%,#1a1610,var(--deep) 70%)}
-.house{width:100%;max-width:420px;justify-self:end}
-.go{font:600 1.15rem "Figtree",sans-serif;letter-spacing:.14em;box-shadow:none;padding:11px;background:var(--amber);color:#14110a}
+.go{font:600 1.15rem "Archivo",sans-serif;letter-spacing:.14em;box-shadow:none;padding:11px;background:var(--amber);color:#14110a}
 .board{margin-top:24px;border-radius:10px}
 .cues li{font-size:14px;padding:5px 16px}
 .run{border-top:1px solid var(--rule)}
@@ -126,36 +122,33 @@ section{padding-top:clamp(44px,5.5vw,76px);padding-bottom:clamp(44px,5.5vw,76px)
 .maker{display:flex;align-items:center;justify-content:center;width:180px;height:84px;flex:none;border:1px solid var(--rule);border-radius:10px}
 .maker img{height:26px;width:auto;max-width:130px;object-fit:contain;filter:brightness(0) invert(1);opacity:.7}
 .maker img.square{height:46px}
-@media(max-width:900px){.house{justify-self:center;max-width:380px}}
 @media(prefers-reduced-motion:reduce){.track{animation:none}.window{overflow-x:auto;-webkit-mask-image:none;mask-image:none}.set[aria-hidden]{display:none}}
 
 /* playbill: an old house, carefully kept */
-@font-face{font-family:"Caslon";src:url(/fonts/caslon-display.woff2) format("woff2");font-display:swap}
-@font-face{font-family:"Garamond";src:url(/fonts/eb-garamond.woff2) format("woff2");font-weight:400 800;font-display:swap}
 :root{--cyc:#120e0b;--deep:#0a0807;--lift:#1f1812;--paper:#e9dfcb;--soft:#a99d87;--amber:#b89a61;--rule:rgba(184,154,97,.24)}
-body{font:400 18px/1.6 "Garamond",Georgia,serif}
-h1,h2,h3{font-family:"Caslon",Georgia,serif;font-weight:400;letter-spacing:0}
+body{font:400 18px/1.6 "Archivo",Georgia,serif}
+h1,h2,h3{font-family:"Archivo",Georgia,serif;font-weight:400;letter-spacing:0}
 h3{font-size:1.3rem}
-button,.btn,.product-cta{font-family:"Garamond",Georgia,serif!important}
+button,.btn,.product-cta{font-family:"Archivo",Georgia,serif!important}
 .top nav{font-weight:500;font-size:17px}
 .top{border-bottom:3px double var(--rule)}
 .btn{border-radius:1px;font-weight:600;font-size:17px;padding:11px 26px;background:var(--amber)}
 .btn:hover{background:#cdb078}
 .top .btn{padding:6px 18px;background:none;color:var(--amber)!important;border:1px solid var(--amber)}
-.stage h1 small,.page-head h1 small{font:italic 400 1.15rem "Garamond",serif;color:var(--amber)}
+.stage h1 small,.page-head h1 small{font:italic 400 1.15rem "Archivo",serif;color:var(--amber)}
 .stage h1{font-size:clamp(2.6rem,4.4vw,3.9rem);line-height:1.08}
 .stage .lead,.page-head p{font-size:1.15rem}
 .board{border-radius:2px;background:#0d0a08;border:1px solid var(--amber);outline:1px solid var(--rule);outline-offset:4px}
 .cues li{font-size:17px}
 .cues li b{font-weight:500;color:var(--amber)}
-.go{border-radius:1px;font:600 1.3rem "Garamond",serif;letter-spacing:.25em}
+.go{border-radius:1px;font:600 1.3rem "Archivo",serif;letter-spacing:.25em}
 .mute{border-radius:1px}
 #work>h2,#shows>h2,#people>h2,.makers>h2{text-align:center}
 #work>p,.makers>p{margin-inline:auto;text-align:center}
 .run{border-block:3px double var(--rule);counter-reset:act;margin-top:36px}
 .run li{padding:22px 22px 14px;text-align:center}
 .run li+li{border-left:1px solid var(--rule)}
-.run li::before{counter-increment:act;content:counter(act,upper-roman);display:block;font:400 1.4rem "Caslon",serif;color:var(--amber)}
+.run li::before{counter-increment:act;content:counter(act,upper-roman);display:block;font:400 1.4rem "Archivo",serif;color:var(--amber)}
 .run p{font-size:1rem}
 .post{border-top:0}
 .hide{display:block;text-align:center;background:var(--cyc);border-block:3px double var(--rule)}
@@ -163,20 +156,19 @@ button,.btn,.product-cta{font-family:"Garamond",Georgia,serif!important}
 .hide p{margin-inline:auto;font-size:1.15rem}
 .show img{border-radius:0;padding:6px;border:1px solid var(--rule);background:#15100c}
 .show{text-align:center}
-.show strong{font:400 1.05rem/1.3 "Caslon",serif}
+.show strong{font:400 1.05rem/1.3 "Archivo",serif}
 .duo{margin-inline:auto;text-align:center;gap:56px}
 .duo img{margin-inline:auto;border-radius:22px;aspect-ratio:1;max-width:260px;border:1px solid var(--line)}
 .maker{border-radius:0;border-width:1px 0}
 .curtain{background:var(--cyc);border-top:3px double var(--rule)}
 .faq summary{font-size:1.15rem}
 .consultation-intro,.consultation-card{border-radius:2px!important}
-.consultation-intro h1,.booking-head h2{font-family:"Caslon",Georgia,serif!important;font-weight:400!important}
+.consultation-intro h1,.booking-head h2{font-family:"Archivo",Georgia,serif!important;font-weight:400!important}
 .consultation-page input,.consultation-page textarea,.consultation-page button{border-radius:2px}
 @media(max-width:900px){.run li+li{border-left:0}.run{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:680px){.run{grid-template-columns:1fr}.run li+li{border-top:1px solid var(--rule)}}
 
 @media(min-width:1900px){:root{--pad:calc(50vw - 620px)}body{font-size:19px}}
-.house canvas{-webkit-mask-image:radial-gradient(closest-side,#000 80%,transparent 100%);mask-image:radial-gradient(farthest-side at 50% 40%,#000 72%,transparent 100%)}
 
 /* ===== app panels: every section is its own surface ===== */
 body{padding:0 12px}
@@ -201,18 +193,16 @@ main>section,main>section.where,main>section.hide{max-width:1180px;margin:0 auto
  .tabbar svg{width:22px;height:22px}
 }
 /* gardon: readable, warm, crafted */
-@font-face{font-family:"Playfair";src:url(/fonts/playfair-display.woff2) format("woff2");font-weight:400 900;font-display:swap}
-@font-face{font-family:"DMSans";src:url(/fonts/dm-sans.woff2) format("woff2");font-weight:100 1000;font-display:swap}
 :root{--deep:#070606;--paper:#f4efe5;--soft:#c3bbac;--amber:#c9ab72;--accent:#c9ab72;--line:rgba(201,171,114,.2);--surface:linear-gradient(160deg,#1a1714,#100e0c 80%);--bar:rgba(22,19,16,.9);--rule:rgba(201,171,114,.22);--tabs:4}
-body{font:400 16.5px/1.65 "DMSans",system-ui,sans-serif;color:var(--paper)}
-button,.btn,input,textarea{font-family:"DMSans",system-ui,sans-serif!important}
-h1,h2,h3,.show strong,.consultation-intro h1,.booking-head h2{font-family:"Playfair",Georgia,serif!important;font-weight:500!important;letter-spacing:-.01em!important}
+body{font:400 16.5px/1.65 "Archivo",system-ui,sans-serif;color:var(--paper)}
+button,.btn,input,textarea{font-family:"Archivo",system-ui,sans-serif!important}
+h1,h2,h3,.show strong,.consultation-intro h1,.booking-head h2{font-family:"Archivo",Georgia,serif!important;font-weight:500!important;letter-spacing:-.01em!important}
 h1{font-size:clamp(2.4rem,4.2vw,3.6rem)}
 .stage h1{font-size:clamp(2.6rem,4.4vw,3.7rem)}
-.stage h1 small,.page-head h1 small{font:600 .92rem "DMSans",sans-serif;color:var(--amber)}
+.stage h1 small,.page-head h1 small{font:600 .92rem "Archivo",sans-serif;color:var(--amber)}
 .stage .lead,.page-head p,.hide p{font-size:1.06rem;color:var(--soft)}
 .run p,.duo p,.show span,.cues li{font-size:15px}
-.top nav{font:500 15px "DMSans",sans-serif}
+.top nav{font:500 15px "Archivo",sans-serif}
 .top{border-bottom:1px solid var(--line)}
 main>section.stage{display:grid;background:radial-gradient(90% 80% at 78% 0%,#2a2218,#100e0c 70%)}
 .board{border-radius:18px;outline:0;border-color:var(--line)}
@@ -229,3 +219,51 @@ main>section.stage{display:grid;background:radial-gradient(90% 80% at 78% 0%,#2a
 @media(max-width:680px){.run{gap:8px}.desk{padding:10px}}
 
 .faqs,main>section.faqs{max-width:1180px}
+
+/* progress, scroll mask, rounded booking */
+.mask{position:fixed;z-index:14;left:0;right:0;top:0;height:var(--mask,84px);background:var(--page);pointer-events:none}
+.mask-b{top:auto;bottom:0;height:var(--mask-b,0px)}
+@media(min-width:641px){.mask-b{display:none}}
+.progress{position:fixed;z-index:40;top:0;left:0;width:100%;height:3px;background:var(--accent);transform-origin:left;transform:scaleX(0);pointer-events:none}
+html{scroll-behavior:smooth}
+[id]{scroll-margin-top:var(--mask,84px)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.booking-calendar,.booking-time-step,.booking-auth,.booking-success,.booking-date-popover{border-radius:18px!important}
+.booking-day,.booking-times button,.booking-calendar-controls button,.booking-fields input,.booking-description textarea,.booking-auth input,.booking-date-trigger,.booking-services label,.booking-auth-actions button,.booking-submit,.booking-date-popover button{border-radius:12px!important}
+.booking-calendar-controls button,.booking-date-popover__head button{display:inline-flex;align-items:center;justify-content:center;padding:0}
+.chev{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.booking-step{display:none}
+.booking-head h2{margin-top:0!important}
+.booking-result:empty{display:none}
+.consultation-card{padding-bottom:18px!important}
+.booking-auth{margin-top:18px!important;padding-bottom:18px!important}
+.consultation-page{padding-bottom:0!important}
+#booking-auth-form{display:grid;grid-template-columns:1fr 1fr;column-gap:14px}
+#booking-auth-form label{margin:0;max-width:none}
+.booking-auth-actions{grid-column:1/-1;margin-top:14px!important}
+@media(max-width:640px){#booking-auth-form{grid-template-columns:1fr;row-gap:12px}.consultation-card{padding-bottom:14px!important}}
+
+:root{--page:var(--deep)}
+/* modern type */
+body{font-family:"Archivo",system-ui,sans-serif}
+h1,h2,h3,.consultation-intro h1,.booking-head h2{font-family:"Archivo",system-ui,sans-serif!important;font-weight:700!important;font-stretch:114%;letter-spacing:-.022em!important;line-height:1.08}
+.run li::before{font-family:"Archivo",sans-serif;font-weight:700;font-stretch:114%}
+em{font-style:normal;font-weight:600}
+/* moving rows with even titles */
+@keyframes roll{to{transform:translateX(-50%)}}
+.show,.show img{width:220px}.show img{height:220px}
+.show strong{font-family:"Archivo",sans-serif!important;font-stretch:100%;font-weight:600!important;font-size:15px;line-height:1.3;letter-spacing:0!important;display:grid;place-content:center;min-height:2.9em;text-wrap:balance}
+.show span{display:block}
+/* the hall */
+main>section.stage{grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:center}
+.house{margin:0;width:100%;min-width:0}
+.plan{border:1px solid var(--line);border-radius:18px;background:#0b0a08;padding:8px}
+.house canvas{display:block;width:100%!important;height:auto!important;max-width:none!important;max-height:none!important;aspect-ratio:10/9}
+.house figcaption{min-height:3.2em;text-align:center;margin-top:10px;color:var(--soft);font-size:14px}
+.stage h1{font-size:clamp(2.4rem,4vw,3.3rem)}
+.curtain .btn{display:inline-block}
+@media(max-width:900px){main>section.stage{grid-template-columns:1fr}}
+@media(max-width:640px){.plan{margin:0 -10px;padding:2px}.show,.show img{width:190px}.show img{height:190px}}
+.house{max-width:none;justify-self:stretch}
+@media(max-width:900px){.stage .house,.stage .board{max-width:640px;width:100%;margin-inline:auto}}
+@media(max-width:640px){.stage .house{width:auto;align-self:stretch}}

@@ -150,7 +150,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       const title = document.createElement('strong'); title.textContent = shownMonth.toLocaleDateString('en-US',{month:'long',year:'numeric',timeZone:'UTC'});
       const controls = document.createElement('div');
       for (const [label, direction] of [['Previous month',-1],['Next month',1]]) {
-        const button = document.createElement('button'); button.type = 'button'; button.textContent = direction < 0 ? '←' : '→';
+        const button = document.createElement('button'); button.type = 'button'; button.innerHTML = direction < 0 ? '<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>' : '<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
         button.setAttribute('aria-label',label); button.disabled = direction < 0 && key <= minimum.slice(0,7);
         button.addEventListener('click',() => { shownMonth = new Date(Date.UTC(shownMonth.getUTCFullYear(),shownMonth.getUTCMonth()+direction,1)); renderPicker(); });
         controls.appendChild(button);
