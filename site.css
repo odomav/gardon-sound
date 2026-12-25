@@ -338,3 +338,8 @@ main>section.stage::before{content:"";position:absolute;z-index:-1;left:0;right:
  .stage .house{order:1;max-width:520px;margin:0 auto}
  .stage .board{order:2;max-width:520px;width:100%;margin:6px auto 0}
 }
+/* one even shade over the whole photo, no glow or shadow behind the words */
+main>section.stage{background-image:linear-gradient(rgba(8,6,5,.66),rgba(8,6,5,.66)),url(/assets/auditorium-hero.jpg);background-size:100% 100%,100% auto}
+main>section.stage::before{background:linear-gradient(transparent 62%,var(--shade) 99.5%)}
+.stage h1,.stage h1 small,.stage .lead,.house figcaption{text-shadow:none}
+@media(max-width:900px){main>section.stage{background-image:linear-gradient(rgba(8,6,5,.5),rgba(8,6,5,.5)),url(/assets/auditorium-hero.jpg)}}
