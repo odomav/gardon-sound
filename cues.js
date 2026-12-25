@@ -21,20 +21,20 @@
     }
   }
   const cues = [
-    { src: [.5, .12], color: [255, 184, 77], waves: 3, gain: 1, text: 'House chime. Every seat knows the show is about to start.' },
-    { src: [.5, .02], color: [125, 160, 255], waves: 5, gain: 1, text: 'Thunder from far upstage rolls out over the whole house.' },
-    { src: [.14, .11], color: [63, 224, 138], waves: 2, gain: 1, text: 'A phone rings stage left, and it sounds like it is over there.' },
-    { src: [.5, .14], color: [255, 143, 128], waves: 1, gain: .75, text: 'An actor whispers. The back row still catches it.' }
+    { src: [.5, .12], color: [201, 171, 114], waves: 3, gain: 1, text: 'House chime. Every seat knows the show is about to start.' },
+    { src: [.5, .02], color: [150, 165, 190], waves: 5, gain: 1, text: 'Thunder from far upstage rolls out over the whole house.' },
+    { src: [.14, .11], color: [134, 184, 147], waves: 2, gain: 1, text: 'A phone rings stage left, and it sounds like it is over there.' },
+    { src: [.5, .14], color: [190, 130, 115], waves: 1, gain: .75, text: 'An actor whispers. The back row still catches it.' }
   ];
   let next = 0, live = null, start = 0, frame = 0, size = 0, sound = true, audio;
 
   function draw(now) {
     const t = live ? (now - start) / 1000 : 99;
     g.clearRect(0, 0, size, size);
-    g.fillStyle = '#26215f';
+    g.fillStyle = '#201d17';
     g.beginPath(); g.moveTo(size * .1, 0); g.lineTo(size * .9, 0); g.lineTo(size * .84, size * .13);
     g.quadraticCurveTo(size * .5, size * .19, size * .16, size * .13); g.fill();
-    g.fillStyle = '#bdb9d6'; g.font = `600 ${size * .028}px Figtree, sans-serif`; g.textAlign = 'center';
+    g.fillStyle = '#9d988f'; g.font = `600 ${size * .028}px Garamond, serif`; g.textAlign = 'center';
     g.fillText('stage', size * .5, size * .07);
     const c = live, speed = .42;
     if (c && !still.matches) {
@@ -59,7 +59,7 @@
           if (t - d / speed > 0) lit = Math.max(lit, .22 * c.gain);
         }
       }
-      g.fillStyle = '#3a3680';
+      g.fillStyle = '#57503f';
       g.beginPath(); g.arc(s.x * size, s.y * size, size * .0105, 0, Math.PI * 2); g.fill();
       if (lit) {
         g.fillStyle = `rgba(${c.color},${lit})`;
