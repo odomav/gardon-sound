@@ -233,10 +233,9 @@
   // Callouts sit in two tidy columns with leader lines, as on a drawing sheet.
   function callouts() {
     const small = cssW < 540;
-    const ms = (key) => Math.round(Math.hypot(src(key).x - 500, src(key).y - 156) * .1505);
     const L = src('L'), R = src('R');
     const left = [['Line array', plan(L.x, L.y, 150)], ['Side fills', plan(...at(300, -.87), floor(300) + 76)], ['1st mezzanine', polar(552, -.66)], ['2nd mezzanine', polar(662, -.6)], ['3rd mezzanine', polar(790, -.52)]];
-    const right = [['Subs', plan(612, 180, 18)], ['FOH mix', polar(424, .05, floor(424) + 16)], [`Delays, ${ms('delay1')} ms`, polar(608, .48, floor(608) + 68)], [`Delays, ${ms('delay2')} ms`, polar(720, .42, floor(720) + 68)], ['Rear surrounds', polar(838, .45, floor(838) + 48)]];
+    const right = [['Subs', plan(612, 180, 18)], ['FOH mix', polar(424, .05, floor(424) + 16)], ['Delays', polar(608, .48, floor(608) + 68)], ['Delays', polar(720, .42, floor(720) + 68)], ['Rear surrounds', polar(838, .45, floor(838) + 48)]];
     [[small ? [left[0]] : left, -1], [small ? [right[1]] : right, 1]].forEach(([list, side]) => {
       let last = -99;
       list.map(([name, v]) => ({ name, p: pr(v) })).sort((a, b) => a.p[1] - b.p[1]).forEach(({ name, p }) => {
