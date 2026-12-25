@@ -8,7 +8,8 @@ if (countdown) {
   const updateCountdown = () => {
     const remaining = Math.max(0, Math.ceil((target - Date.now()) / 1000));
     if (!remaining) {
-      value.textContent = 'COUNTDOWN COMPLETE';
+      value.textContent = 'Email us for availability';
+      countdown.querySelector('.status-label').textContent = 'THEATER CONTROL';
       countdown.setAttribute('aria-label', 'January 1, 2027 countdown complete');
       return false;
     }

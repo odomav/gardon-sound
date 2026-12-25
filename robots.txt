@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://gardonsound.com/sitemap.xml
