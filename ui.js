@@ -119,16 +119,16 @@ document.querySelectorAll('.cta-call').forEach((btn) => {
   btn.appendChild(meter);
 });
 
-// the call button effect plays briefly, then rests (a tap on a phone leaves "hover" stuck on)
+// the call button effect runs for as long as the mouse is over it; a tap or keyboard focus plays it briefly
 document.querySelectorAll('.cta-call').forEach((btn) => {
-  let timer = 0;
+  let timer = 0, over = false;
   const rest = () => { clearTimeout(timer); btn.classList.remove('live'); };
-  const play = () => { rest(); btn.classList.add('live'); timer = setTimeout(rest, 1600); };
-  btn.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') play(); });
-  btn.addEventListener('pointerdown', play);
-  btn.addEventListener('focus', () => { if (btn.matches(':focus-visible')) play(); });
-  btn.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') rest(); });
-  addEventListener('pageshow', rest);
+  const brief = () => { rest(); btn.classList.add('live'); timer = setTimeout(rest, 1600); };
+  btn.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') { over = true; rest(); btn.classList.add('live'); } });
+  btn.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') { over = false; rest(); } });
+  btn.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse') brief(); });
+  btn.addEventListener('focus', () => { if (!over && btn.matches(':focus-visible')) brief(); });
+  addEventListener('pageshow', () => { over = false; rest(); });
 });
 
 // show the page once the type and the pictures you see first are ready (never wait long)
